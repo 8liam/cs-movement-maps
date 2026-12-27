@@ -12,20 +12,8 @@
       "runs": []
     },
     "128": {
-      "count": 1,
-      "runs": [
-        {
-          "user": {
-            "id": 64935867,
-            "login": "8liam"
-          },
-          "ticks": 796,
-          "falls": 0,
-          "teleports": 0,
-          "issue": 1,
-          "day": "2026-12-27"
-        }
-      ]
+      "count": 0,
+      "runs": []
     },
     "64-teleports": {
       "count": 0,
