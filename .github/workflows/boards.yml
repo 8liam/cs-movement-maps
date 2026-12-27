@@ -1,0 +1,35 @@
+# Makes a board for each new version of a map, and closes the boards that no map has any more.
+name: Boards
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - maps/**
+      - .github/actions/course/**
+  workflow_dispatch:
+
+permissions: {}
+
+# The same queue as the runs.
+concurrency:
+  group: boards
+  queue: max
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: board
+          persist-credentials: false
+      - uses: ./board/.github/actions/course
+      - name: Make the boards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node board/scripts/sync-boards.ts

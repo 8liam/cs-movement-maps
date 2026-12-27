@@ -1,0 +1,73 @@
+# A run arrives as an issue. The first job plays it again and may only read. The second one may write, and
+# gets nothing from the first but a small file that it checks again.
+name: Runs
+
+on:
+  issues:
+    # An edit is the second try.
+    types: [opened, edited]
+
+permissions: {}
+
+# One after the other, together with the boards workflow. Without the queue GitHub keeps one run waiting and
+# cancels the others. With it a hundred can wait.
+concurrency:
+  group: boards
+  queue: max
+
+jobs:
+  judge:
+    if: github.event.action == 'opened' || github.event.changes.body != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Not the commit of the event: other runs may have been stored while this one waited.
+          ref: main
+          path: board
+          persist-credentials: false
+      - uses: ./board/.github/actions/course
+      - name: Play the run
+        timeout-minutes: 2
+        # Reads the issue from the file of the event. No text of it is in this workflow.
+        run: node board/scripts/judge-run.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result
+          path: ${{ runner.temp }}/result.json
+          if-no-files-found: error
+          retention-days: 1
+
+  store:
+    needs: judge
+    # Also when the first job broke or took too long, so that the issue gets an answer.
+    if: always() && needs.judge.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: board
+          # The last step gets the token by itself, so it is never on the disk.
+          persist-credentials: false
+      - uses: ./board/.github/actions/course
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        # Without a result the answer is that the check did not come to an end.
+        continue-on-error: true
+        with:
+          name: result
+          path: ${{ runner.temp }}/result
+      - name: Store the run and answer
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Two numbers from GitHub. The result has to be for them.
+          ISSUE: ${{ github.event.issue.number }}
+          PERSON: ${{ github.event.issue.user.id }}
+        run: node board/scripts/store-run.ts

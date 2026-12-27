@@ -1,0 +1,27 @@
+# The game opens this form as issues/new?template=run.yml&map=the-map, so the name of this file and the ids
+# below have to stay. The labels too: src/board/board.config.ts of cs-movement-course looks for them.
+name: A run
+description: Put a run on the board of a map
+title: Run on
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the "Submit" button in the game. It fills in the map and copies your run.
+
+        This issue, your GitHub name and your run are public and stay here. A workflow plays the run again and answers in a few minutes.
+  - type: input
+    id: map
+    attributes:
+      label: Map
+      description: The name of its file in maps/, without .json
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Run
+      description: Paste it here (Ctrl+V or Cmd+V) and change nothing in it
+      render: text
+    validations:
+      required: true

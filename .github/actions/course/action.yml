@@ -1,0 +1,33 @@
+name: Get cs-movement-course
+description: Builds the package that judges runs and checks maps, and puts it where the scripts in board/ find it
+
+# This is the one place that says which version of the package is used. Every workflow comes here.
+#
+# When the package is on npm, take out the checkout, the build and the link, and put this in their place:
+#   npm install --prefix board --no-save --ignore-scripts cs-movement-course@1.2.3
+# Use an exact version. Another version can mean other physics, and then every map starts a new board.
+# See "Update the game" in the README.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: 8liam/cs-movement-course
+        ref: 42ae58680c1267d528d08153bef146e00325f10d
+        path: course
+        persist-credentials: false
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        # A cache could be filled by one job and trusted by another.
+        package-manager-cache: false
+    - shell: bash
+      working-directory: course
+      run: |
+        npm ci --ignore-scripts --no-audit --no-fund
+        npm run build
+    - shell: bash
+      run: |
+        mkdir -p board/node_modules
+        ln -s ../../course board/node_modules/cs-movement-course
