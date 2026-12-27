@@ -63,7 +63,8 @@ Delete its file in `runs/<hash>/<list>/`, and in the file of that board in `boar
 ### When something is stuck
 
 - An issue that got the answer "The check did not come to an end" is still open. Look at its workflow and start it again from there. That is safe: a run that was stored already stays as it is.
-- An issue without any answer: the second job did not start or could not reach GitHub. Do the same.
+- An issue without any answer: the second job did not start or could not reach GitHub, or more than 100 runs were waiting and GitHub dropped it. Do the same.
+- A map without a board: the workflow "Boards" looks for those once a day. Start it by hand when that is too slow.
 - Many issues from one person: block the account, or limit who may open issues in Settings, Moderation options.
 
 ### Work on the scripts
