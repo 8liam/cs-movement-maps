@@ -1,0 +1,4 @@
+*.json text eol=lf
+boards/** linguist-generated
+runs/** linguist-generated
+people/** linguist-generated

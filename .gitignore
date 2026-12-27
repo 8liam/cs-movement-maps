@@ -1,0 +1,5 @@
+# A link to the package, see .github/actions/course
+node_modules
+.DS_Store
+*.log
+.env*
