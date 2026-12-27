@@ -1,0 +1,82 @@
+# cs-movement-maps
+
+Maps and the best runs for [cs-movement-course](https://github.com/8liam/cs-movement-course): Counter-Strike movement maps that you play in the browser. Every site made with it shows the board of each map that is in here.
+
+**What a place on a board means.** A workflow played the run again from its keys, and they lead to the finish in that time. That does not prove that a person pressed them. A program can write keys too.
+
+## Send a run
+
+You need a GitHub account.
+
+1. Finish a map in the game and open the menu with Esc.
+2. Press "Submit best". The game copies your run and opens the form here, with the map filled in.
+3. Paste the run into the field "Run" and send the form. Change nothing in it.
+
+The answer comes in a few minutes, and the game shows the board about five minutes after that. If the run is turned away, the answer says why. Edit the issue or open a new one to try again.
+
+- 64 and 128 ticks have lists of their own. In KZ so do runs with and without teleports.
+- You have one place in each list, for your fastest run.
+- A run needs the movement settings of the map. Any sensitivity that the game offers is fine, and so are fast flicks.
+- A run has at most 65,000 characters. That is several minutes, and the game tells you when yours is longer.
+- 20 of your runs can be stored in a day.
+- Your GitHub name, the issue and the run are public, and stay in the history of this repository.
+
+## Send a map
+
+1. Make a map with [cs-movement-course](https://github.com/8liam/cs-movement-course). It needs a start and a finish, and you should have finished it yourself.
+2. Put its file into `maps/`. The name is the name of the map here, so pick one that nobody else would: lower case letters, digits and hyphens, like `night-surf.json`.
+3. Open a pull request with only that file in it. A check reads the map and says in its summary what is wrong. A person looks at it and merges it.
+
+A few minutes after that the map has a board. Moving a wall by one unit makes it another map for the board: the new version starts with an empty one, and the old one is closed and stays. Fixing the title or the text of a sign changes nothing.
+
+By sending a map you agree that it is under the [MIT licence](LICENSE) like everything here.
+
+## For the owner
+
+### Set it up
+
+1. The branch is `main`. If it is protected, the workflows have to be allowed to push to it, because they store the runs.
+2. In Settings, Actions, General: allow the actions of GitHub, keep "Read repository contents" for the token, and ask for approval before workflows of new contributors run. The workflows ask for more where they need it.
+3. No secret is needed.
+4. Start the workflow "Boards" once by hand, or keep the files in `boards/` as they are.
+
+### Merge a map
+
+The check says whether the file can be read, has a clock, and is no copy. It does not say whether the map is good, or whether the one who changes a map also made it. Look at the list of files and not only at the green mark: a pull request that changes `.github/workflows/maps.yml` brings its own check with it. Do not merge one that touches anything but `maps/` unless you read all of it.
+
+### Update the game
+
+The version of cs-movement-course is in `.github/actions/course/action.yml` and nowhere else. It is a commit until the package is on npm.
+
+A newer version can have other physics or rules, and then no old run would go the same way. So:
+
+1. Change the version there, in a pull request of your own, and merge it. The check for maps says no to it, because it is no map.
+2. The workflow "Boards" runs by itself. Each map whose hash is another now gets a new, empty board. The old one stays in `boards/` with `"isOpen": false`, and its runs stay in `runs/`.
+3. Update the sites that people play on. Until then they show the old boards, and a run from them is turned away.
+
+To go back, put the old version in again. The old boards open again, with their runs.
+
+### Take a run away
+
+Delete its file in `runs/<hash>/<list>/`, and in the file of that board in `boards/` take out its entry and lower `count`. Then push. The next run that is stored makes the lists again from the files in `runs/`.
+
+### When something is stuck
+
+- An issue that got the answer "The check did not come to an end" is still open. Look at its workflow and start it again from there. That is safe: a run that was stored already stays as it is.
+- An issue without any answer: the second job did not start or could not reach GitHub. Do the same.
+- Many issues from one person: block the account, or limit who may open issues in Settings, Moderation options.
+
+### Work on the scripts
+
+The scripts are in `scripts/`. What they decide with is in `cs-movement-course/board`, and [its docs](https://github.com/8liam/cs-movement-course/blob/main/docs/leaderboard.md) say what is kept out and what is not. To run them here, with a built copy of cs-movement-course beside this folder:
+
+```sh
+mkdir -p node_modules
+ln -s ../../cs-movement-course node_modules/cs-movement-course
+npm test
+node scripts/sync-boards.ts --here
+```
+
+## Licence
+
+[MIT](LICENSE)
