@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "Crate steps",
+  "mode": "kz",
+  "author": "8liam",
+  "movement": "kz",
+  "spawn": { "at": [0, 0, 64], "yaw": 0 },
+  "parts": [
+    { "id": "start-pad", "type": "block", "name": "Start", "min": [-128, -16, -128], "max": [128, 0, 128], "surface": "start" },
+    { "id": "crate-1", "type": "block", "name": "Crate 1", "min": [-56, 24, -336], "max": [56, 40, -208], "surface": "block" },
+    { "id": "crate-2", "type": "block", "name": "Crate 2", "min": [-56, 64, -560], "max": [56, 80, -432], "surface": "block" },
+    { "id": "crate-3", "type": "block", "name": "Crate 3", "min": [-56, 104, -784], "max": [56, 120, -656], "surface": "block" },
+    { "id": "crate-4", "type": "block", "name": "Crate 4", "min": [-56, 144, -1008], "max": [56, 160, -880], "surface": "block" },
+    { "id": "crate-5", "type": "block", "name": "Crate 5", "min": [-56, 184, -1232], "max": [56, 200, -1104], "surface": "block" },
+    { "id": "crate-6", "type": "block", "name": "Crate 6", "min": [-56, 224, -1456], "max": [56, 240, -1328], "surface": "block" },
+    { "id": "finish-pad", "type": "block", "name": "Finish", "min": [-128, 248, -1808], "max": [128, 264, -1552], "surface": "goal" }
+  ],
+  "zones": [
+    { "id": "start", "type": "start", "min": [-128, 0, -128], "max": [128, 96, 128] },
+    { "id": "finish", "type": "finish", "min": [-128, 264, -1808], "max": [128, 360, -1552] }
+  ],
+  "signs": [
+    { "id": "how", "text": "1 sets a checkpoint, 2 goes back to it", "at": [0, 0, 0], "on": "floor", "size": 16 }
+  ]
+}
