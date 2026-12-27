@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "map": "long-bend",
+  "hash": "338fec9a530ca434a9ece9aac1abece988ea082b4b84bd5cba61991ddec71700",
+  "physics": "0.8.0",
+  "rules": 1,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

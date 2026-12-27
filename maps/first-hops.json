@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "title": "First hops",
+  "mode": "bhop",
+  "author": "8liam",
+  "movement": "bhop",
+  "spawn": { "at": [0, 0, 64], "yaw": 0 },
+  "parts": [
+    { "id": "start-pad", "type": "block", "name": "Start", "min": [-128, -16, -128], "max": [128, 0, 128], "surface": "start" },
+    { "id": "hop-1", "type": "block", "name": "Hop 1", "min": [-64, -16, -344], "max": [64, 0, -248], "surface": "block" },
+    { "id": "hop-2", "type": "block", "name": "Hop 2", "min": [-48, -16, -527], "max": [48, 0, -431], "surface": "block" },
+    { "id": "hop-3", "type": "block", "name": "Hop 3", "min": [-64, -16, -710], "max": [64, 0, -614], "surface": "block" },
+    { "id": "hop-4", "type": "block", "name": "Hop 4", "min": [-48, -16, -893], "max": [48, 0, -797], "surface": "block" },
+    { "id": "hop-5", "type": "block", "name": "Hop 5", "min": [-64, -16, -1076], "max": [64, 0, -980], "surface": "block" },
+    { "id": "hop-6", "type": "block", "name": "Hop 6", "min": [-48, -16, -1259], "max": [48, 0, -1163], "surface": "block" },
+    { "id": "hop-7", "type": "block", "name": "Hop 7", "min": [-64, -16, -1442], "max": [64, 0, -1346], "surface": "block" },
+    { "id": "hop-8", "type": "block", "name": "Hop 8", "min": [-48, -16, -1625], "max": [48, 0, -1529], "surface": "block" },
+    { "id": "finish-pad", "type": "block", "name": "Finish", "min": [-128, -16, -1968], "max": [128, 0, -1712], "surface": "goal" }
+  ],
+  "zones": [
+    { "id": "start", "type": "start", "min": [-128, 0, -128], "max": [128, 96, 128] },
+    { "id": "finish", "type": "finish", "min": [-128, 0, -1968], "max": [128, 96, -1712] }
+  ],
+  "signs": [
+    { "id": "how", "text": "Run, then hold Space", "at": [0, 0, 0], "on": "floor", "size": 24 }
+  ]
+}

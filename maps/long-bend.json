@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Long bend",
+  "mode": "surf",
+  "author": "8liam",
+  "movement": "surf",
+  "spawn": { "at": [0, 0, 64], "yaw": 0 },
+  "parts": [
+    { "id": "start-pad", "type": "block", "name": "Start", "min": [-128, -16, -128], "max": [128, 0, 128], "surface": "start" },
+    { "id": "bend", "type": "ramp", "name": "Long bend", "at": [-90, -16, -152], "yaw": 0, "face": "right", "length": 2600, "fall": 0.3, "turn": 60, "width": 320, "steepness": 1.25 },
+    { "id": "finish-pad", "type": "block", "name": "Finish", "min": [-4200, -1416, -3400], "max": [-1300, -1400, -900], "surface": "goal" }
+  ],
+  "zones": [
+    { "id": "start", "type": "start", "min": [-128, 0, -128], "max": [128, 96, 128] },
+    { "id": "finish", "type": "finish", "min": [-4200, -1400, -3400], "max": [-1300, -1272, -900] }
+  ],
+  "signs": [
+    { "id": "how", "text": "Hold A against the ramp and turn left with it", "at": [0, 0, 0], "on": "floor", "size": 12 }
+  ]
+}
