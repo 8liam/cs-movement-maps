@@ -14,7 +14,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: 8liam/cs-movement-course
-        ref: d4ac0f3ee61925ab8fcc176d954ccbd22f45b758
+        ref: 444d0921dabb817e38e00d7a79d9532d8dc55ab3
         path: course
         persist-credentials: false
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
