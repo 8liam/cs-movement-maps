@@ -1,6 +1,6 @@
 /** Says whether a pull request brings maps of its author and nothing else. Reads it out of git, and never opens a file by its name. */
 import { appendFile } from 'node:fs/promises';
-import { BOARD_LIMITS, BoardFolder, changeSummary, changeText, checkChange, readChangeEvent } from 'cs-movement-course/board';
+import { BOARD_LIMITS, changeSummary, changeText, checkChange, readBoardState, readChangeEvent } from 'cs-movement-course/board';
 import type { FileChange } from 'cs-movement-course/board';
 import { REMOTE } from './lib/config.ts';
 import { git } from './lib/git.ts';
@@ -31,8 +31,7 @@ const count = words.length / 2;
 const changes: FileChange[] = [];
 for (let at = 0; at < words.length; at += 2) changes.push(await readChange(words[at] ?? '', words[at + 1] ?? '', count <= LOOKED_AT));
 
-const folder = new BoardFolder(ROOT);
-const report = await checkChange(changes, await folder.boards(), user, await folder.owners());
+const report = await checkChange(changes, user, await readBoardState(ROOT));
 console.log(changeText(report));
 await appendFile(need('GITHUB_STEP_SUMMARY'), changeSummary(report));
 if (!report.ok) process.exitCode = 1;

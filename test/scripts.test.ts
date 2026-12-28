@@ -10,7 +10,7 @@ import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, before, test } from 'node:test';
-import { LiveRun, PHYSICS_VERSION, buildRoom, encodeReplay, mapHash, readMap, roomOf } from 'cs-movement-course';
+import { LiveRun, PHYSICS_VERSION, RULES_VERSION, buildRoom, encodeReplay, mapHash, readMap, roomOf } from 'cs-movement-course';
 import type { Replay } from 'cs-movement-course';
 import { REFUSALS } from 'cs-movement-course/board';
 
@@ -220,7 +220,7 @@ test('text from a stranger does nothing and is never repeated', async () => {
     ['no-form', '@someone <img src=x onerror=alert(1)> [x](http://example.invalid)\n::add-mask::a\u001b[2J\0'],
     ['no-form', 'x'.repeat(65_536)],
     ['broken', formText(MAP, 'x'.repeat(60_000))],
-    ['broken', formText(MAP, `${run.slice(0, 50)}A${run.slice(51)}`)],
+    ['broken', formText(MAP, `${run.slice(0, 50)}${run[50] === 'A' ? 'B' : 'A'}${run.slice(51)}`)],
     ['other-map', formText('8liam/crate-steps', run)],
     ['same-run', formText(MAP, await play(0))],
   ];
@@ -311,7 +311,7 @@ test('a map that changed gets a new board, and the old one is closed', async () 
   const { code, output } = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
   assert.equal(code, 0, output);
   // Those of an older version of the game are closed as well, and stay.
-  const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`) && text.includes(`"physics": "${PHYSICS_VERSION}"`));
+  const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`) && text.includes(`"physics": "${PHYSICS_VERSION}"`) && text.includes(`"rules": ${RULES_VERSION},`));
   assert.deepEqual(boards.map((text) => [text.includes('"isOpen": true'), text.includes('person-501')]).toSorted(), [[false, true], [true, false]]);
   const { output: refused } = await judge(18, 507, formText(MAP, await play(0)));
   assert.equal(refused, 'Turned away: other-map.\n');
@@ -334,4 +334,21 @@ test('a new folder is written down for the account that has its name', async () 
   assert.deepEqual(filesOnMain().filter((name) => name.startsWith('owners/')), ['owners/8liam.json', 'owners/some-one.json']);
   assert.deepEqual(JSON.parse(git(remote, 'show', 'main:owners/some-one.json')), { version: 1, id: STRANGER.id });
   assert.deepEqual(JSON.parse(git(remote, 'show', 'main:owners/8liam.json')), { version: 1, id: OWNER.id });
+});
+
+test('a run that was taken away stays away', async () => {
+  const run = await play(21);
+  const { job } = await judge(30, 530, formText('8liam/first-hops', run));
+  assert.match((await store(30, 530, job)).output, /Turned away|Stored/);
+  const folder = await makeJob('take-away');
+  const path = filesOnMain().find((name) => /^runs\/[0-9a-f]{64}\/128\/501\.json$/.test(name)) ?? '';
+  const take = (file: string): Promise<Ended> => new Promise((settle) => {
+    execFile(process.execPath, [join(folder, 'board', 'scripts', 'take-away.ts'), file], (error, stdout, stderr) => settle({ code: error === null ? 0 : 1, output: stdout + stderr }));
+  });
+  for (const wrong of ['', 'runs/x/128/501.json', `../${path}`, path.replace('501', '999')]) assert.equal((await take(wrong)).code, 1);
+  const { code, output } = await take(path);
+  assert.equal(code, 0, output);
+  const board = join(folder, 'board');
+  assert.deepEqual(git(board, 'status', '--porcelain', '--untracked-files=all').trimEnd().split('\n').map((line) => line.slice(0, 2)), [' M', ' D', '??']);
+  assert.ok(output.includes('removed.json'));
 });

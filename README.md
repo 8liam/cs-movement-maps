@@ -44,6 +44,8 @@ By sending a map you agree that it is under the [MIT licence](LICENSE) like ever
 
 The check says whether the file is in the folder of whoever opened the pull request, can be read, has a clock, and is no copy. It does not say whether the map is good, or who made it. A pull request can not change this check, because all of it comes from `main`. It can bring a workflow of its own with another green mark, so look for "Maps" by name, and at the list of files. Do not merge one that touches anything but `maps/` unless you read all of it.
 
+The mark can be older than `main`. Merge one map, wait for "Boards", and start the check of the next one again.
+
 ### Give a folder another name
 
 Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder.
@@ -62,13 +64,20 @@ To go back, put the old version in again. The old boards open again, with their 
 
 ### Take a run away
 
-Delete its file in `runs/<hash>/<list>/`, and in the file of that board in `boards/` take out its entry and lower `count`. Then push. The next run that is stored makes the lists again from the files in `runs/`.
+With the package linked as [below](#work-on-the-scripts), give the path of its file:
+
+```sh
+node scripts/take-away.ts runs/<hash>/128/42.json
+```
+
+That deletes the file, makes the lists of the board again, and keeps the print of the run in `removed.json`, so that nobody can send the same one again. Look at the changes, commit all of them and push.
 
 ### When something is stuck
 
 - An issue that got the answer "The check did not come to an end" is still open. Look at its workflow and start it again from there. That is safe: a run that was stored already stays as it is.
 - An issue without any answer: the second job did not start or could not reach GitHub, or more than 100 runs were waiting and GitHub dropped it. Do the same.
 - A map without a board: the workflow "Boards" looks for those once a day. Start it by hand when that is too slow.
+- The workflow "Boards" failed: it did everything it could, and the end of its log says what is left. That can be a file in the wrong place, a map that can not be read, or a board that two people have a claim to.
 - Many issues from one person: block the account, or limit who may open issues in Settings, Moderation options.
 
 ### Work on the scripts
