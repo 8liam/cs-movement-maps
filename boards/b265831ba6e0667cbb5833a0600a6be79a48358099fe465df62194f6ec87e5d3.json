@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "map": "8liam/long-bend",
+  "hash": "b265831ba6e0667cbb5833a0600a6be79a48358099fe465df62194f6ec87e5d3",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

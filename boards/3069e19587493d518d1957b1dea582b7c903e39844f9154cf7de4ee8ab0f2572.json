@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "map": "8liam/first-hops",
+  "hash": "3069e19587493d518d1957b1dea582b7c903e39844f9154cf7de4ee8ab0f2572",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

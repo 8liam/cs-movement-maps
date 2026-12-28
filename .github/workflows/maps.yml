@@ -1,10 +1,11 @@
-# Checks a pull request that brings maps. The pull request is only read as data and is never checked out: this
-# file, the scripts, the package and the check all come from main, so a pull request can not change its own check.
-# A person merges.
+# Checks a pull request that brings maps. The pull request is only read as data and is never checked out: the
+# scripts and the package come from main. This file does not, because GitHub takes it from the pull request. So
+# one that changes this file can write its own check, and that is seen in its list of files. A person merges.
+# `pull_request_target` would take this file from main too, but GitHub blocks it in public repositories.
 name: Maps
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
 
 permissions: {}

@@ -42,7 +42,7 @@ By sending a map you agree that it is under the [MIT licence](LICENSE) like ever
 
 ### Merge a map
 
-The check says whether the file is in the folder of whoever opened the pull request, can be read, has a clock, and is no copy. It does not say whether the map is good, or who made it. A pull request can not change this check, because all of it comes from `main`. It can bring a workflow of its own with another green mark, so look for "Maps" by name, and at the list of files. Do not merge one that touches anything but `maps/` unless you read all of it.
+The check says whether the file is in the folder of whoever opened the pull request, can be read, has a clock, and is no copy. It does not say whether the map is good, or who made it. The scripts of the check come from `main`, and it can not write anything. The file that starts it, `.github/workflows/maps.yml`, comes from the pull request, so one that changes it can give itself a green mark. Look at the list of files first. Do not merge one that touches anything but `maps/` unless you read all of it.
 
 The mark can be older than `main`. Merge one map, wait for "Boards", and start the check of the next one again.
 
