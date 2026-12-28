@@ -17,7 +17,8 @@ concurrency:
 
 jobs:
   judge:
-    if: github.event.action == 'opened' || github.event.changes.body != null
+    # A program has a name that no board can show.
+    if: github.event.issue.user.type != 'Bot' && (github.event.action == 'opened' || github.event.changes.body != null)
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:

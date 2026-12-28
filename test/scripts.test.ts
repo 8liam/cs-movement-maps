@@ -10,19 +10,22 @@ import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, before, test } from 'node:test';
-import { LiveRun, PHYSICS_VERSION, buildRoom, encodeReplay, mapHash, readMap, roomOf } from 'cs-movement-course';
+import { LiveRun, PHYSICS_VERSION, RULES_VERSION, buildRoom, encodeReplay, mapHash, readMap, roomOf } from 'cs-movement-course';
 import type { Replay } from 'cs-movement-course';
 import { REFUSALS } from 'cs-movement-course/board';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const PACKAGE = join(ROOT, 'node_modules', 'cs-movement-course');
 const MAP = '8liam/first-hops';
-const COPIED = ['.gitignore', '.gitattributes', 'maps', 'boards', 'scripts', 'package.json', 'README.md'];
+const OWNER = { id: 64935867, login: '8Liam' };
+const STRANGER = { id: 9, login: 'Some-One' };
+const COPIED = ['.gitignore', '.gitattributes', '.github', 'maps', 'boards', 'owners', 'scripts', 'package.json', 'README.md'];
 
 let base: string;
 let remote: string;
 let server: Server;
 let api: string;
+let changes = 0;
 const asked: { readonly path: string; readonly body: Record<string, unknown> }[] = [];
 
 function git(folder: string, ...args: readonly string[]): string {
@@ -30,9 +33,9 @@ function git(folder: string, ...args: readonly string[]): string {
 }
 
 /** A place like that of a job: the checkout in `board`, with the package linked into it. */
-async function makeJob(name: string): Promise<string> {
+async function makeJob(name: string, how: readonly string[] = ['--depth=1']): Promise<string> {
   const job = await mkdtemp(join(base, `${name}-`));
-  git(job, 'clone', '--quiet', '--depth=1', `file://${remote}`, 'board');
+  git(job, 'clone', '--quiet', ...how, `file://${remote}`, 'board');
   await mkdir(join(job, 'board', 'node_modules'));
   await symlink(PACKAGE, join(job, 'board', 'node_modules', 'cs-movement-course'));
   await mkdir(join(job, 'temp'));
@@ -112,21 +115,22 @@ function lastAnswer(): string {
   return String(comment?.body['body']);
 }
 
-/** Merges a change into main for a try, as GitHub does, and checks that. The change is in a pull request of `login`. */
-async function check(change: (folder: string) => Promise<void>, login = '8Liam'): Promise<Ended & { readonly summary: string }> {
-  const job = await makeJob('maps');
-  const folder = join(job, 'change');
-  git(job, 'clone', '--quiet', `file://${remote}`, 'change');
-  git(folder, 'checkout', '--quiet', '-b', 'theirs');
+/** Puts a change where GitHub keeps a pull request, and checks it with what is on main. */
+async function check(change: (folder: string) => Promise<void>, user = OWNER, isLate = false): Promise<Ended & { readonly summary: string }> {
+  const job = await makeJob('maps', []);
+  const folder = join(base, `theirs-${++changes}`);
+  git(base, 'clone', '--quiet', `file://${remote}`, folder);
   await change(folder);
   git(folder, 'add', '--all');
   git(folder, 'commit', '--quiet', '--message', 'theirs');
-  git(folder, 'checkout', '--quiet', 'main');
-  git(folder, 'merge', '--quiet', '--no-ff', '--message', 'try', 'theirs');
+  const sha = git(folder, 'rev-parse', 'HEAD').trim();
+  if (isLate) git(folder, 'commit', '--quiet', '--allow-empty', '--message', 'one more');
+  git(folder, 'push', '--quiet', 'origin', `HEAD:refs/pull/${changes}/head`);
   const event = join(job, 'temp', 'event.json');
-  await writeFile(event, JSON.stringify({ action: 'opened', number: 3, pull_request: { number: 3, title: '$(id)', user: { id: 9, login } }, sender: { login: 'pusher' } }));
+  await writeFile(event, JSON.stringify({ action: 'opened', number: changes, pull_request: { number: changes, title: '$(id)', user, head: { sha, ref: '$(id)' } }, sender: { id: 1, login: 'pusher' } }));
   const ended = await runScript(job, 'check-maps.ts', { GITHUB_EVENT_PATH: event });
-  return { ...ended, summary: await readFile(join(job, 'temp', 'summary.md'), 'utf8') };
+  assert.equal(git(join(job, 'board'), 'status', '--porcelain'), '', 'The check left something in the folder.');
+  return { ...ended, summary: await readFile(join(job, 'temp', 'summary.md'), 'utf8').catch(() => '') };
 }
 
 before(async () => {
@@ -143,6 +147,11 @@ before(async () => {
     request.on('data', (chunk: Buffer) => (text += chunk.toString()));
     request.on('end', () => {
       assert.equal(request.headers.authorization, 'Bearer a-token');
+      if (request.method === 'GET') {
+        const id = request.url === '/users/some-one' ? STRANGER.id : null;
+        response.writeHead(id === null ? 404 : 200).end(JSON.stringify({ id, login: 'Some-One' }));
+        return;
+      }
       const body: Record<string, unknown> = JSON.parse(text);
       asked.push({ path: request.url ?? '', body });
       response.writeHead(200).end('{}');
@@ -211,7 +220,7 @@ test('text from a stranger does nothing and is never repeated', async () => {
     ['no-form', '@someone <img src=x onerror=alert(1)> [x](http://example.invalid)\n::add-mask::a\u001b[2J\0'],
     ['no-form', 'x'.repeat(65_536)],
     ['broken', formText(MAP, 'x'.repeat(60_000))],
-    ['broken', formText(MAP, `${run.slice(0, 50)}A${run.slice(51)}`)],
+    ['broken', formText(MAP, `${run.slice(0, 50)}${run[50] === 'A' ? 'B' : 'A'}${run.slice(51)}`)],
     ['other-map', formText('8liam/crate-steps', run)],
     ['same-run', formText(MAP, await play(0))],
   ];
@@ -253,18 +262,26 @@ test('a pull request is only good when it brings maps', async () => {
   const theirs = await check(async (folder) => {
     await mkdir(join(folder, 'maps', 'some-one'));
     await writeFile(join(folder, 'maps', 'some-one', 'crate-steps.json'), other);
-  }, 'Some-One');
+  }, STRANGER);
   assert.equal(theirs.code, 0, theirs.output);
-  for (const login of ['Some-One', 'some-app[bot]', '$(touch x)']) {
-    const { code, output } = await check((folder) => writeFile(join(folder, 'maps', '8liam', 'crate-steps.json'), other), login);
+  const others: readonly (readonly [RegExp, typeof OWNER])[] = [
+    [/folder of somebody else.*maps\/some-one\//, STRANGER],
+    [/belongs to another account/, { id: 9, login: '8liam' }],
+    [/Your maps are in maps\/8liam\//, { id: OWNER.id, login: 'new-name' }],
+    [/can not be the name of a folder/, { id: 9, login: 'some-app[bot]' }],
+    [/can not be the name of a folder/, { id: 9, login: '$(touch x)' }],
+  ];
+  for (const [said, user] of others) {
+    const { code, output } = await check((folder) => writeFile(join(folder, 'maps', '8liam', 'crate-steps.json'), other), user);
     assert.equal(code, 1, output);
-    assert.match(output, login === 'Some-One' ? /folder of somebody else.*maps\/some-one\// : /can not be the name of a folder/);
+    assert.match(output, said);
   }
 
   const bad: readonly (readonly [RegExp, (folder: string) => Promise<void>])[] = [
     [/scripts\/judge-run\.ts\n.*Only your own maps/, (folder) => writeFile(join(folder, 'scripts', 'judge-run.ts'), 'process.exit(0)')],
     [/takes a map away/, (folder) => rm(join(folder, 'maps', '8liam', 'long-bend.json'))],
     [/not a plain file/, (folder) => symlink('/etc/passwd', join(folder, 'maps', '8liam', 'link.json'))],
+    [/\.github\/workflows\/maps\.yml\n.*Only your own maps/, (folder) => writeFile(join(folder, '.github', 'workflows', 'maps.yml'), 'on: push')],
     [/the same map as 8liam\/crate-steps/, (folder) => writeFile(join(folder, 'maps', '8liam', 'copy.json'), good)],
     [/JSON/, (folder) => writeFile(join(folder, 'maps', '8liam', 'new-one.json'), 'x')],
     [/\\u000a: :error: :\$\(touch x\)\.json/, (folder) => writeFile(join(folder, 'maps', '8liam', '\n::error::$(touch x).json'), good)],
@@ -278,6 +295,12 @@ test('a pull request is only good when it brings maps', async () => {
   }
 });
 
+test('a pull request that got a new commit in the meantime is not judged by the old one', async () => {
+  const { code, output } = await check((folder) => writeFile(join(folder, 'maps', '8liam', 'new-one.json'), 'x'), OWNER, true);
+  assert.equal(code, 1);
+  assert.match(output, /has a newer commit/);
+});
+
 test('a map that changed gets a new board, and the old one is closed', async () => {
   const mapper = join(base, 'mapper');
   git(base, 'clone', '--quiet', remote, 'mapper');
@@ -288,8 +311,44 @@ test('a map that changed gets a new board, and the old one is closed', async () 
   const { code, output } = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
   assert.equal(code, 0, output);
   // Those of an older version of the game are closed as well, and stay.
-  const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`) && text.includes(`"physics": "${PHYSICS_VERSION}"`));
+  const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`) && text.includes(`"physics": "${PHYSICS_VERSION}"`) && text.includes(`"rules": ${RULES_VERSION},`));
   assert.deepEqual(boards.map((text) => [text.includes('"isOpen": true'), text.includes('person-501')]).toSorted(), [[false, true], [true, false]]);
   const { output: refused } = await judge(18, 507, formText(MAP, await play(0)));
   assert.equal(refused, 'Turned away: other-map.\n');
+});
+
+test('a new folder is written down for the account that has its name', async () => {
+  const mapper = join(base, 'new-folders');
+  git(base, 'clone', '--quiet', remote, 'new-folders');
+  const good = await readFile(join(ROOT, 'maps', '8liam', 'crate-steps.json'), 'utf8');
+  for (const [owner, yaw] of [['some-one', 2], ['nobody', 3]] as const) {
+    await mkdir(join(mapper, 'maps', owner));
+    await writeFile(join(mapper, 'maps', owner, 'crate-steps.json'), good.replace('"yaw": 0', `"yaw": ${yaw}`));
+  }
+  git(mapper, 'add', '--all');
+  git(mapper, 'commit', '--quiet', '--message', 'two people');
+  git(mapper, 'push', '--quiet', 'origin', 'main');
+  const { code, output } = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
+  assert.equal(code, 0, output);
+  assert.match(output, /GitHub knows no account nobody/);
+  assert.deepEqual(filesOnMain().filter((name) => name.startsWith('owners/')), ['owners/8liam.json', 'owners/some-one.json']);
+  assert.deepEqual(JSON.parse(git(remote, 'show', 'main:owners/some-one.json')), { version: 1, id: STRANGER.id });
+  assert.deepEqual(JSON.parse(git(remote, 'show', 'main:owners/8liam.json')), { version: 1, id: OWNER.id });
+});
+
+test('a run that was taken away stays away', async () => {
+  const run = await play(21);
+  const { job } = await judge(30, 530, formText('8liam/first-hops', run));
+  assert.match((await store(30, 530, job)).output, /Turned away|Stored/);
+  const folder = await makeJob('take-away');
+  const path = filesOnMain().find((name) => /^runs\/[0-9a-f]{64}\/128\/501\.json$/.test(name)) ?? '';
+  const take = (file: string): Promise<Ended> => new Promise((settle) => {
+    execFile(process.execPath, [join(folder, 'board', 'scripts', 'take-away.ts'), file], (error, stdout, stderr) => settle({ code: error === null ? 0 : 1, output: stdout + stderr }));
+  });
+  for (const wrong of ['', 'runs/x/128/501.json', `../${path}`, path.replace('501', '999')]) assert.equal((await take(wrong)).code, 1);
+  const { code, output } = await take(path);
+  assert.equal(code, 0, output);
+  const board = join(folder, 'board');
+  assert.deepEqual(git(board, 'status', '--porcelain', '--untracked-files=all').trimEnd().split('\n').map((line) => line.slice(0, 2)), [' M', ' D', '??']);
+  assert.ok(output.includes('removed.json'));
 });
