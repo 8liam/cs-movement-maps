@@ -1,0 +1,28 @@
+# Runs the tests of the scripts, with the version of the package that the workflows use.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    paths: [scripts/**, test/**, .github/**, package.json]
+  pull_request:
+    paths: [scripts/**, test/**, .github/**, package.json]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: board
+          persist-credentials: false
+      - uses: ./board/.github/actions/course
+      # The boards of a version that only comes with this change are not on main yet.
+      - run: node scripts/sync-boards.ts --here
+        working-directory: board
+      - run: npm test
+        working-directory: board

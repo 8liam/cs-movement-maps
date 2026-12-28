@@ -42,11 +42,11 @@ By sending a map you agree that it is under the [MIT licence](LICENSE) like ever
 
 ### Merge a map
 
-The check says whether the file is in the folder of whoever opened the pull request, can be read, has a clock, and is no copy. It does not say whether the map is good, or who made it. Look at the list of files and not only at the green mark: a pull request that changes `.github/workflows/maps.yml` brings its own check with it. Do not merge one that touches anything but `maps/` unless you read all of it.
+The check says whether the file is in the folder of whoever opened the pull request, can be read, has a clock, and is no copy. It does not say whether the map is good, or who made it. A pull request can not change this check, because all of it comes from `main`. It can bring a workflow of its own with another green mark, so look for "Maps" by name, and at the list of files. Do not merge one that touches anything but `maps/` unless you read all of it.
 
 ### Give a folder another name
 
-Somebody who changes their name on GitHub needs another folder. Rename it by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. Do it soon: GitHub gives the old name free, and whoever takes it could change the maps in the old folder.
+Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder.
 
 ### Update the game
 

@@ -1,9 +1,10 @@
-# Checks a pull request that brings maps. The pull request is only read as data: the scripts, the package and
-# this check come from main. A person merges.
+# Checks a pull request that brings maps. The pull request is only read as data and is never checked out: this
+# file, the scripts, the package and the check all come from main, so a pull request can not change its own check.
+# A person merges.
 name: Maps
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
 
 permissions: {}
@@ -16,6 +17,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Nothing here may write, and there is no secret.
     permissions:
       contents: read
     steps:
@@ -23,14 +25,9 @@ jobs:
         with:
           ref: main
           path: board
+          fetch-depth: 0
           persist-credentials: false
       - uses: ./board/.github/actions/course
-      # What main would be after merging, and main itself as its first parent.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: change
-          fetch-depth: 2
-          persist-credentials: false
       - name: Check the maps
         timeout-minutes: 5
         run: node board/scripts/check-maps.ts
