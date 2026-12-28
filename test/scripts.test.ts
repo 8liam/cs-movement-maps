@@ -301,18 +301,23 @@ test('a pull request that got a new commit in the meantime is not judged by the 
   assert.match(output, /has a newer commit/);
 });
 
-test('a map that changed gets a new board, and the old one is closed', async () => {
+test('a map that changed is the next version, and only an old board with runs stays', async () => {
   const mapper = join(base, 'mapper');
   git(base, 'clone', '--quiet', remote, 'mapper');
   const file = join(mapper, 'maps', `${MAP}.json`);
-  await writeFile(file, (await readFile(file, 'utf8')).replace('"min": [-64, -16, -344]', '"min": [-65, -16, -344]'));
-  git(mapper, 'commit', '--quiet', '--all', '--message', 'move a hop');
-  git(mapper, 'push', '--quiet', 'origin', 'main');
-  const { code, output } = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
-  assert.equal(code, 0, output);
-  // Those of an older version of the game are closed as well, and stay.
+  const move = async (from: number, to: number): Promise<void> => {
+    git(mapper, 'pull', '--quiet');
+    await writeFile(file, (await readFile(file, 'utf8')).replace(`"min": [${from}, -16, -344]`, `"min": [${to}, -16, -344]`));
+    git(mapper, 'commit', '--quiet', '--all', '--message', 'move a hop');
+    git(mapper, 'push', '--quiet', 'origin', 'main');
+    const { code, output } = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
+    assert.equal(code, 0, output);
+  };
+  // Nobody has a run on the second version, so only the first and the third have a board in the end.
+  await move(-64, -65);
+  await move(-65, -66);
   const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`) && text.includes(`"physics": "${PHYSICS_VERSION}"`) && text.includes(`"rules": ${RULES_VERSION},`));
-  assert.deepEqual(boards.map((text) => [text.includes('"isOpen": true'), text.includes('person-501')]).toSorted(), [[false, true], [true, false]]);
+  assert.deepEqual(boards.map((text) => [/"mapVersion": (\d+)/.exec(text)?.[1], text.includes('"isOpen": true'), text.includes('person-501')]).toSorted(), [['1', false, true], ['3', true, false]]);
   const { output: refused } = await judge(18, 507, formText(MAP, await play(0)));
   assert.equal(refused, 'Turned away: other-map.\n');
 });

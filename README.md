@@ -27,7 +27,16 @@ The answer comes in a few minutes, and the game shows the board about five minut
 2. Put its file into a folder with your name on GitHub, in lower case: `maps/your-name/night-surf.json`. The name of the file has lower case letters, digits and hyphens. Somebody else may have a `night-surf` too, because the whole name of yours is `your-name/night-surf`.
 3. Open a pull request with only that file in it. A check reads the map and says in its summary what is wrong. It takes only maps in your own folder. A person looks at it and merges it.
 
-A few minutes after that the map has a board. Moving a wall by one unit makes it another map for the board: the new version starts with an empty one, and the old one is closed and stays. Fixing the title or the text of a sign changes nothing.
+A few minutes after that the map has a board, and is version 1.
+
+### Update a map
+
+Change the file and open a pull request with it, as before. The name of the map stays.
+
+- If the map plays in another way now, even by one wall that moved one unit, it becomes the next version and starts with an empty board. Runs on the version before no longer count. The check says so, with the number of the version and of the runs.
+- If only the title, the text of a sign or a colour changed, the version and the board stay.
+- The old board and its runs stay as files in `boards/` and `runs/`, and take no more runs. A board that nobody had a run on is deleted.
+- If you put an older version back, its board opens again with its runs.
 
 By sending a map you agree that it is under the [MIT licence](LICENSE) like everything here.
 
@@ -52,15 +61,15 @@ Somebody who changes their name on GitHub needs another folder. Rename it in `ma
 
 ### Update the game
 
-The version of cs-movement-course is in `.github/actions/course/action.yml` and nowhere else. It is a commit until the package is on npm.
+The version of cs-movement-course is in `.github/actions/course/action.yml` and nowhere else. It is a commit of that repository.
 
 A newer version can have other physics or rules, and then no old run would go the same way. So:
 
 1. Change the version there, in a pull request of your own, and merge it. The check for maps says no to it, because it is no map.
-2. The workflow "Boards" runs by itself. Each map whose hash is another now gets a new, empty board. The old one stays in `boards/` with `"isOpen": false`, and its runs stay in `runs/`.
+2. The workflow "Boards" runs by itself. Each map whose hash is another now becomes the next version, with an empty board. An old board with runs stays in `boards/` with `"isOpen": false`, and its runs stay in `runs/`. An old board without any is deleted.
 3. Update the sites that people play on. Until then they show the old boards, and a run from them is turned away.
 
-To go back, put the old version in again. The old boards open again, with their runs.
+To go back, put the old version in again. The old boards open again, with their runs, and those that were deleted are made anew.
 
 ### Take a run away
 
