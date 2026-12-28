@@ -4,7 +4,7 @@
   "mode": "bhop",
   "author": "8liam",
   "movement": "bhop",
-  "spawn": { "at": [0, 0, 64], "yaw": 0 },
+  "spawn": { "at": [3, 0, 64], "yaw": 0 },
   "parts": [
     { "id": "start-pad", "type": "block", "name": "Start", "min": [-128, -16, -128], "max": [128, 0, 128], "surface": "start" },
     { "id": "hop-1", "type": "block", "name": "Hop 1", "min": [-64, -16, -344], "max": [64, 0, -248], "surface": "block" },
