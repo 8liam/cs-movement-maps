@@ -24,8 +24,8 @@ The answer comes in a few minutes, and the game shows the board about five minut
 ## Send a map
 
 1. Make a map with [cs-movement-course](https://github.com/8liam/cs-movement-course). It needs a start and a finish, and you should have finished it yourself.
-2. Put its file into `maps/`. The name is the name of the map here, so pick one that nobody else would: lower case letters, digits and hyphens, like `night-surf.json`.
-3. Open a pull request with only that file in it. A check reads the map and says in its summary what is wrong. A person looks at it and merges it.
+2. Put its file into a folder with your name on GitHub, in lower case: `maps/your-name/night-surf.json`. The name of the file has lower case letters, digits and hyphens. Somebody else may have a `night-surf` too, because the whole name of yours is `your-name/night-surf`.
+3. Open a pull request with only that file in it. A check reads the map and says in its summary what is wrong. It takes only maps in your own folder. A person looks at it and merges it.
 
 A few minutes after that the map has a board. Moving a wall by one unit makes it another map for the board: the new version starts with an empty one, and the old one is closed and stays. Fixing the title or the text of a sign changes nothing.
 
@@ -42,7 +42,11 @@ By sending a map you agree that it is under the [MIT licence](LICENSE) like ever
 
 ### Merge a map
 
-The check says whether the file can be read, has a clock, and is no copy. It does not say whether the map is good, or whether the one who changes a map also made it. Look at the list of files and not only at the green mark: a pull request that changes `.github/workflows/maps.yml` brings its own check with it. Do not merge one that touches anything but `maps/` unless you read all of it.
+The check says whether the file is in the folder of whoever opened the pull request, can be read, has a clock, and is no copy. It does not say whether the map is good, or who made it. Look at the list of files and not only at the green mark: a pull request that changes `.github/workflows/maps.yml` brings its own check with it. Do not merge one that touches anything but `maps/` unless you read all of it.
+
+### Give a folder another name
+
+Somebody who changes their name on GitHub needs another folder. Rename it by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. Do it soon: GitHub gives the old name free, and whoever takes it could change the maps in the old folder.
 
 ### Update the game
 
