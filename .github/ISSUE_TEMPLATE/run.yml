@@ -1,4 +1,4 @@
-# The game opens this form as issues/new?template=run.yml&map=the-map, so the name of this file and the ids
+# The game opens this form as issues/new?template=run.yml&map=some-one/the-map, so the name of this file and the ids
 # below have to stay. The labels too: src/board/board.config.ts of cs-movement-course looks for them.
 name: A run
 description: Put a run on the board of a map
@@ -14,7 +14,7 @@ body:
     id: map
     attributes:
       label: Map
-      description: The name of its file in maps/, without .json
+      description: Its owner and its name, like some-one/night-surf
     validations:
       required: true
   - type: textarea

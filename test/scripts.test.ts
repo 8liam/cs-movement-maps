@@ -16,7 +16,7 @@ import { REFUSALS } from 'cs-movement-course/board';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const PACKAGE = join(ROOT, 'node_modules', 'cs-movement-course');
-const MAP = 'first-hops';
+const MAP = '8liam/first-hops';
 const COPIED = ['.gitignore', '.gitattributes', 'maps', 'boards', 'scripts', 'package.json', 'README.md'];
 
 let base: string;
@@ -112,8 +112,8 @@ function lastAnswer(): string {
   return String(comment?.body['body']);
 }
 
-/** Merges a change into main for a try, as GitHub does, and checks that. */
-async function check(change: (folder: string) => Promise<void>): Promise<Ended & { readonly summary: string }> {
+/** Merges a change into main for a try, as GitHub does, and checks that. The change is in a pull request of `login`. */
+async function check(change: (folder: string) => Promise<void>, login = '8Liam'): Promise<Ended & { readonly summary: string }> {
   const job = await makeJob('maps');
   const folder = join(job, 'change');
   git(job, 'clone', '--quiet', `file://${remote}`, 'change');
@@ -123,7 +123,9 @@ async function check(change: (folder: string) => Promise<void>): Promise<Ended &
   git(folder, 'commit', '--quiet', '--message', 'theirs');
   git(folder, 'checkout', '--quiet', 'main');
   git(folder, 'merge', '--quiet', '--no-ff', '--message', 'try', 'theirs');
-  const ended = await runScript(job, 'check-maps.ts');
+  const event = join(job, 'temp', 'event.json');
+  await writeFile(event, JSON.stringify({ action: 'opened', number: 3, pull_request: { number: 3, title: '$(id)', user: { id: 9, login } }, sender: { login: 'pusher' } }));
+  const ended = await runScript(job, 'check-maps.ts', { GITHUB_EVENT_PATH: event });
   return { ...ended, summary: await readFile(join(job, 'temp', 'summary.md'), 'utf8') };
 }
 
@@ -167,7 +169,7 @@ test('a good run gets onto the board, and the issue is answered and closed', asy
   assert.partialDeepStrictEqual(content, { lists: { 128: { count: 1, runs: [{ user: { id: 501, login: 'person-501' }, ticks: 796, issue: 12 }] } } });
   assert.ok(filesOnMain().includes('people/501.json'));
   assert.ok(filesOnMain().some((name) => /^runs\/[0-9a-f]{64}\/128\/501\.json$/.test(name)));
-  assert.match(git(remote, 'log', '-1', '--format=%an|%s', 'main'), /^github-actions\[bot\]\|board\(first-hops\): add the run of issue 12\n$/);
+  assert.match(git(remote, 'log', '-1', '--format=%an|%s', 'main'), /^github-actions\[bot\]\|board\(8liam\/first-hops\): add the run of issue 12\n$/);
   assert.deepEqual(asked.map(({ path }) => path), ['/repos/someone/maps/issues/12/comments', '/repos/someone/maps/issues/12']);
   assert.match(lastAnswer(), /^This run is on the board/);
   assert.deepEqual(asked.at(-1)?.body, { state: 'closed', state_reason: 'completed' });
@@ -202,6 +204,7 @@ test('text from a stranger does nothing and is never repeated', async () => {
     ['no-map', formText(`$(touch ${mark})`, run)],
     ['no-map', formText(`x; touch ${mark} #`, run)],
     ['no-map', formText(`../../${MAP}`, run)],
+    ['no-map', formText('first-hops', run)],
     ['no-map', formText('__proto__', run)],
     ['no-map', formText('${{ secrets.GITHUB_TOKEN }}', run)],
     ['no-form', formText(MAP, `\`touch ${mark}\``)],
@@ -209,7 +212,7 @@ test('text from a stranger does nothing and is never repeated', async () => {
     ['no-form', 'x'.repeat(65_536)],
     ['broken', formText(MAP, 'x'.repeat(60_000))],
     ['broken', formText(MAP, `${run.slice(0, 50)}A${run.slice(51)}`)],
-    ['other-map', formText('crate-steps', run)],
+    ['other-map', formText('8liam/crate-steps', run)],
     ['same-run', formText(MAP, await play(0))],
   ];
   const head = git(remote, 'rev-parse', 'main');
@@ -240,18 +243,31 @@ test('without a result, or with one for somebody else, the issue stays open', as
 });
 
 test('a pull request is only good when it brings maps', async () => {
-  const good = await readFile(join(ROOT, 'maps', 'crate-steps.json'), 'utf8');
-  const fine = await check((folder) => writeFile(join(folder, 'maps', 'new-one.json'), good.replace('"yaw": 0', '"yaw": 1')));
+  const good = await readFile(join(ROOT, 'maps', '8liam', 'crate-steps.json'), 'utf8');
+  const other = good.replace('"yaw": 0', '"yaw": 1');
+  const fine = await check((folder) => writeFile(join(folder, 'maps', '8liam', 'new-one.json'), other));
   assert.equal(fine.code, 0, fine.output);
-  assert.match(fine.summary, /ok {2}maps\/new-one\.json/);
+  assert.match(fine.summary, /ok {2}maps\/8liam\/new-one\.json/);
+
+  // Somebody else may use a name that is there already, in a folder of their own.
+  const theirs = await check(async (folder) => {
+    await mkdir(join(folder, 'maps', 'some-one'));
+    await writeFile(join(folder, 'maps', 'some-one', 'crate-steps.json'), other);
+  }, 'Some-One');
+  assert.equal(theirs.code, 0, theirs.output);
+  for (const login of ['Some-One', 'some-app[bot]', '$(touch x)']) {
+    const { code, output } = await check((folder) => writeFile(join(folder, 'maps', '8liam', 'crate-steps.json'), other), login);
+    assert.equal(code, 1, output);
+    assert.match(output, login === 'Some-One' ? /folder of somebody else.*maps\/some-one\// : /can not be the name of a folder/);
+  }
 
   const bad: readonly (readonly [RegExp, (folder: string) => Promise<void>])[] = [
-    [/scripts\/judge-run\.ts\n.*Only files in maps/, (folder) => writeFile(join(folder, 'scripts', 'judge-run.ts'), 'process.exit(0)')],
-    [/takes a map away/, (folder) => rm(join(folder, 'maps', 'long-bend.json'))],
-    [/not a plain file/, (folder) => symlink('/etc/passwd', join(folder, 'maps', 'link.json'))],
-    [/the same map as crate-steps/, (folder) => writeFile(join(folder, 'maps', 'copy.json'), good)],
-    [/JSON/, (folder) => writeFile(join(folder, 'maps', 'new-one.json'), 'x')],
-    [/\\u000a: :error: :\$\(touch x\)\.json/, (folder) => writeFile(join(folder, 'maps', '\n::error::$(touch x).json'), good)],
+    [/scripts\/judge-run\.ts\n.*Only your own maps/, (folder) => writeFile(join(folder, 'scripts', 'judge-run.ts'), 'process.exit(0)')],
+    [/takes a map away/, (folder) => rm(join(folder, 'maps', '8liam', 'long-bend.json'))],
+    [/not a plain file/, (folder) => symlink('/etc/passwd', join(folder, 'maps', '8liam', 'link.json'))],
+    [/the same map as 8liam\/crate-steps/, (folder) => writeFile(join(folder, 'maps', '8liam', 'copy.json'), good)],
+    [/JSON/, (folder) => writeFile(join(folder, 'maps', '8liam', 'new-one.json'), 'x')],
+    [/\\u000a: :error: :\$\(touch x\)\.json/, (folder) => writeFile(join(folder, 'maps', '8liam', '\n::error::$(touch x).json'), good)],
   ];
   for (const [said, change] of bad) {
     const { code, output, summary } = await check(change);
