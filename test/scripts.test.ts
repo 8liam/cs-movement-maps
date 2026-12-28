@@ -10,7 +10,7 @@ import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, before, test } from 'node:test';
-import { LiveRun, buildRoom, encodeReplay, mapHash, readMap, roomOf } from 'cs-movement-course';
+import { LiveRun, PHYSICS_VERSION, buildRoom, encodeReplay, mapHash, readMap, roomOf } from 'cs-movement-course';
 import type { Replay } from 'cs-movement-course';
 import { REFUSALS } from 'cs-movement-course/board';
 
@@ -271,7 +271,8 @@ test('a map that changed gets a new board, and the old one is closed', async () 
   git(mapper, 'push', '--quiet', 'origin', 'main');
   const { code, output } = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
   assert.equal(code, 0, output);
-  const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`));
+  // Those of an older version of the game are closed as well, and stay.
+  const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`) && text.includes(`"physics": "${PHYSICS_VERSION}"`));
   assert.deepEqual(boards.map((text) => [text.includes('"isOpen": true'), text.includes('person-501')]).toSorted(), [[false, true], [true, false]]);
   const { output: refused } = await judge(18, 507, formText(MAP, await play(0)));
   assert.equal(refused, 'Turned away: other-map.\n');
