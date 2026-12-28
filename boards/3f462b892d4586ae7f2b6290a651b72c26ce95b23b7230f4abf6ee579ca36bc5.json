@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "map": "8liam/crate-steps",
+  "hash": "3f462b892d4586ae7f2b6290a651b72c26ce95b23b7230f4abf6ee579ca36bc5",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}
