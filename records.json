@@ -63,9 +63,19 @@
     {
       "id": 64935867,
       "login": "8liam",
+      "points": 10,
       "records": 1,
       "maps": 1,
-      "runs": 1
+      "runs": 1,
+      "from": [
+        {
+          "map": "8liam/long-bend",
+          "list": "pro",
+          "place": 1,
+          "points": 10,
+          "ticks": 391
+        }
+      ]
     }
   ],
   "newest": [
