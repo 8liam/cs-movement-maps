@@ -210,9 +210,10 @@ interface SomeRecords {
   readonly maps: readonly { readonly map: string; readonly lists: { readonly pro: { readonly count: number; readonly best: readonly { readonly id: number }[] } } }[];
 }
 
+/** By their numbers: 502 and 503 are as fast and came at the same moment, so either of them can be first. */
 function peopleInRecords(): readonly number[] {
   const { maps } = JSON.parse(git(remote, 'show', 'main:records.json')) as SomeRecords;
-  return maps.find(({ map }) => map === MAP)?.lists.pro.best.map(({ id }) => id) ?? [];
+  return maps.find(({ map }) => map === MAP)?.lists.pro.best.map(({ id }) => id).toSorted((a, b) => a - b) ?? [];
 }
 
 test('a stored run is in the records, in the same commit', async () => {
