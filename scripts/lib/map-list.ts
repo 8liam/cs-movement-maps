@@ -8,7 +8,7 @@ import { LIST_FILE, LIST_VERSION } from './config.ts';
 /** Returns the path of the list when it changed. A map that can not be read is left out: "Boards" says what is wrong with it. */
 export async function writeMapList(root: string): Promise<readonly string[]> {
   const { boards } = await readBoardState(root);
-  const names = boards.filter(({ isOpen }) => isOpen).map(({ map }) => map).toSorted();
+  const names = [...new Set(boards.filter(({ isOpen }) => isOpen).map(({ map }) => map))].toSorted();
   const maps: { readonly map: string; readonly title: string; readonly mode: string }[] = [];
   for (const map of names) {
     const reading = readMap(await readFile(join(root, 'maps', `${map}.json`), 'utf8').catch(() => ''));
