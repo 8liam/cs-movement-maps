@@ -3,3 +3,5 @@ boards/** linguist-generated
 runs/** linguist-generated
 people/** linguist-generated
 records.json linguist-generated
+pictures.json linguist-generated
+*.jpg binary

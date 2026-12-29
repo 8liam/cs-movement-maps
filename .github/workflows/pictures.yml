@@ -1,0 +1,68 @@
+# Draws a picture of each new or changed map, for its card and for shared links. The first job opens maps of
+# strangers in a browser and may only read. The second one may write, and gets nothing from the first but files that
+# it checks. Nothing waits for this: without a picture a map has its board all the same.
+name: Pictures
+
+on:
+  # After the boards are made, because a map without a board is not shown. This also comes once a day.
+  workflow_run:
+    workflows: [Boards]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: board
+          persist-credentials: false
+      - uses: ./board/.github/actions/course
+      - name: Draw the maps
+        env:
+          # The one that is on the machine.
+          PICTURE_BROWSER: chrome
+        run: node board/scripts/draw-pictures.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: ignore
+          retention-days: 1
+
+  store:
+    needs: draw
+    # One after the other, together with the runs and the boards.
+    concurrency:
+      group: boards
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: board
+          # The last step gets the token by itself, so it is never on the disk.
+          persist-credentials: false
+      - uses: ./board/.github/actions/course
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        # There is none when nothing was drawn. A picture of a map that is gone is deleted all the same.
+        continue-on-error: true
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+      - name: Store the pictures
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node board/scripts/store-pictures.ts
