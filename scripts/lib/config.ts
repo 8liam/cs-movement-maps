@@ -40,3 +40,18 @@ export const POINTS = {
 /** The tick rate that a map is played with when its file names no other, and the only other one. */
 export const USUAL_TICK_RATE = 128;
 export const OTHER_TICK_RATE = 64;
+
+/** The pictures of the maps, and the file that says which picture belongs to which text of a map. */
+export const PICTURES_FOLDER = 'pictures';
+export const PICTURES_FILE = 'pictures.json';
+export const PICTURES_VERSION = 1;
+/** Raise it when pictures look another way in a new version of the package. Then all of them are drawn again. */
+export const PICTURE_STYLE = 1;
+/** What sites are told to expect. Bytes with room to spare over what the tool makes. */
+export const PICTURE = { width: 1200, height: 630, bytes: 200_000 } as const;
+/** Between the two jobs of the workflow, in the folder for things that go away. */
+export const DRAWN_FOLDER = 'pictures';
+/** Where the package has its tool. A version from before the pictures has none. */
+export const PICTURE_TOOL = 'node_modules/cs-movement-course/tools/pictures/run.ts';
+/** Milliseconds for all maps of a run. What is drawn by then is stored, and the next run draws the others. */
+export const DRAW_TIMEOUT = 10 * 60_000;

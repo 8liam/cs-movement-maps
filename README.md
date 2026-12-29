@@ -74,6 +74,14 @@ The check looks at what `main` would be after the merge. The mark can be older t
 
 "Boards" writes `maps.json`, with the name, title and mode of each map that has an open board. [cs-movement.unsurf.sh/maps](https://cs-movement.unsurf.sh/maps) reads it, so a merged map is there without a new version of that site. Do not change the file by hand.
 
+### The pictures
+
+"Pictures" runs after "Boards", and draws a JPEG of 1200 x 630 for each map that is new or changed. It is `pictures/<owner>/<name>-<8 characters>.jpg`, and `maps.json` has its path as `picture`. A map without one has no `picture`, and a site has to do without. When a picture changes its name changes, and the old one is deleted. `pictures.json` says from which text of a map each one was drawn. Do not change any of them by hand.
+
+The first job opens the maps in a browser and can not write. The second one takes only files with the names that it expects, and only when they are a JPEG of the right size with nothing else in it. A map that can not be drawn has a warning in the log of "Draw the maps", and the next run tries again. Boards and runs do not wait for any of this.
+
+To draw all of them again, for example because a new version of cs-movement-course draws them in another way, raise `PICTURE_STYLE` in `scripts/lib/config.ts`.
+
 ### The records
 
 `records.json` is what [cs-movement.unsurf.sh/leaderboard](https://cs-movement.unsurf.sh/leaderboard) shows. For each map with an open board it has the best 10 runs of each list, at the tick rate of that map. After that come the 100 players with the most [points](#points), each with the 10 places that gave the most, and the 20 newest runs. All runs count for the points, not only those in the file. The numbers of the rule are in `scripts/lib/config.ts`. It is made from the files in `runs/`, each time a run is stored and each time "Boards" runs. Do not change it by hand.
