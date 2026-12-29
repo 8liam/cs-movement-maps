@@ -36,7 +36,7 @@ Change the file and open a pull request with it, as before. The name of the map 
 - If the map plays in another way now, even by one wall that moved one unit, it becomes the next version and starts with an empty board. Runs on the version before no longer count. The check says so, with the number of the version and of the runs.
 - If only the title, the text of a sign or a colour changed, the version and the board stay.
 - The old board and its runs stay as files in `boards/` and `runs/`, and take no more runs. A board that nobody had a run on is deleted.
-- If you put an older version back, its board opens again with its runs.
+- If you put an older version back, its board opens again with its runs. When nobody had a run on it, it counts as a new version.
 
 By sending a map you agree that it is under the [MIT licence](LICENSE) like everything here.
 
@@ -53,7 +53,7 @@ By sending a map you agree that it is under the [MIT licence](LICENSE) like ever
 
 The check says whether the file is in the folder of whoever opened the pull request, can be read, has a clock, and is no copy. It does not say whether the map is good, or who made it. The scripts of the check come from `main`, and it can not write anything. The file that starts it, `.github/workflows/maps.yml`, comes from the pull request, so one that changes it can give itself a green mark. Look at the list of files first. Do not merge one that touches anything but `maps/` unless you read all of it.
 
-The mark can be older than `main`. Merge one map, wait for "Boards", and start the check of the next one again.
+The check looks at what `main` would be after the merge. The mark can be older than `main`. Merge one map, wait for "Boards", and start the check of the next one again.
 
 ### The list of the maps
 
@@ -61,7 +61,7 @@ The mark can be older than `main`. Merge one map, wait for "Boards", and start t
 
 ### Give a folder another name
 
-Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder.
+Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. "Boards" writes the new name into them, the closed ones too. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder, and only after "Boards" ran with the renamed folder.
 
 ### Update the game
 

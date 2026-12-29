@@ -301,6 +301,41 @@ test('a pull request that got a new commit in the meantime is not judged by the 
   assert.match(output, /has a newer commit/);
 });
 
+test('a pull request from an older main is judged by what the merge gives', async () => {
+  const mapper = join(base, 'newer-main');
+  git(base, 'clone', '--quiet', remote, 'newer-main');
+  const inMaps = (folder: string): string => join(folder, 'maps', '8liam', 'crate-steps.json');
+  const edit = async (folder: string, from: string, to: string): Promise<void> => {
+    const text = await readFile(inMaps(folder), 'utf8');
+    assert.ok(text.includes(from));
+    await writeFile(inMaps(folder), text.replace(from, to));
+  };
+  const turnMain = async (from: number, to: number): Promise<void> => {
+    git(mapper, 'pull', '--quiet');
+    await edit(mapper, `"yaw": ${from}`, `"yaw": ${to}`);
+    git(mapper, 'commit', '--quiet', '--all', '--message', 'turn the start');
+    git(mapper, 'push', '--quiet', 'origin', 'main');
+    const { code, output } = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
+    assert.equal(code, 0, output);
+  };
+  const older = git(mapper, 'rev-parse', 'HEAD').trim();
+  await turnMain(0, 1);
+  // Only the title is another one, although the file of the sender still has the old start.
+  const fine = await check(async (folder) => {
+    git(folder, 'reset', '--quiet', '--hard', older);
+    await edit(folder, '"title": "Crate steps"', '"title": "Crate stairs"');
+  });
+  assert.equal(fine.code, 0, fine.output);
+  assert.match(fine.output, /its version and its board stay/);
+  const clash = await check(async (folder) => {
+    git(folder, 'reset', '--quiet', '--hard', older);
+    await edit(folder, '"yaw": 0', '"yaw": 2');
+  });
+  assert.equal(clash.code, 1);
+  assert.match(clash.output, /same lines as something that is on main/);
+  await turnMain(1, 0);
+});
+
 test('a map that changed is the next version, and only an old board with runs stays', async () => {
   const mapper = join(base, 'mapper');
   git(base, 'clone', '--quiet', remote, 'mapper');
