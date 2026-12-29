@@ -1,9 +1,10 @@
-/** Keeps records.json: the best runs of each open board, the players with the most records, and the newest runs. */
+/** Keeps records.json: the best runs of each open board, the players with the most points, and the newest runs. */
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { readMap, roomOf } from 'cs-movement-course';
 import { BoardFolder } from 'cs-movement-course/board';
 import { OTHER_TICK_RATE, RECORDS_FILE, RECORDS_LIMITS, RECORDS_VERSION, USUAL_TICK_RATE } from './config.ts';
+import { pointsFor } from './points.ts';
 
 type Mode = Extract<ReturnType<typeof readMap>, { readonly ok: true }>['map']['mode'];
 type OpenBoard = Awaited<ReturnType<BoardFolder['boards']>>['boards'][number];
@@ -38,16 +39,23 @@ interface Placed {
   readonly map: string;
   readonly list: ListName;
   readonly place: number;
+  readonly points: number;
   readonly order: number;
   readonly entry: Entry;
 }
 
+/** A place that a player has points for. */
+type Source = Pick<Placed, 'map' | 'list' | 'place' | 'points'> & Pick<Entry, 'ticks'>;
+
 interface Player {
   readonly id: number;
   readonly login: string;
+  readonly points: number;
   readonly records: number;
   readonly maps: number;
   readonly runs: number;
+  /** The places that gave the most points. */
+  readonly from: readonly Source[];
 }
 
 function compare<Value extends string | number>(a: Value, b: Value): number {
@@ -80,7 +88,10 @@ async function readRecords(root: string, folder: BoardFolder, { map: name, mapVe
       ? []
       : runs
           .filter(({ teleports }) => (teleports > 0) === (list === 'tp'))
-          .map(({ user: { id, login }, ticks, teleports, issue, day, order }, index): Placed => ({ map: name, list, place: index + 1, order, entry: { id, login, ticks, teleports, issue, day } })),
+          .map(({ user: { id, login }, ticks, teleports, issue, day, order }, index, { length }): Placed => {
+            const place = index + 1;
+            return { map: name, list, place, points: pointsFor(list, place, length), order, entry: { id, login, ticks, teleports, issue, day } };
+          }),
   );
   const lists = { pro: listFrom(placed, 'pro'), tp: hasTeleports ? listFrom(placed, 'tp') : null };
   return { records: { map: name, title, mode, mapVersion, hash, tickRate, lists }, placed };
@@ -107,6 +118,13 @@ function newestFirst(maps: readonly (readonly Placed[])[]): readonly Placed[] {
     .map(({ run }) => run);
 }
 
+function bestSources(runs: readonly Placed[]): readonly Source[] {
+  return runs
+    .toSorted((a, b) => b.points - a.points || a.place - b.place || compare(a.map, b.map) || compare(a.list, b.list))
+    .slice(0, RECORDS_LIMITS.from)
+    .map(({ map, list, place, points, entry: { ticks } }) => ({ map, list, place, points, ticks }));
+}
+
 /** Goes by the number of an account. The name is that of the newest run, because people can change it. */
 function rankPlayers(newest: readonly Placed[]): readonly Player[] {
   const runsOf = Map.groupBy(newest, ({ entry }) => entry.id);
@@ -114,11 +132,15 @@ function rankPlayers(newest: readonly Placed[]): readonly Player[] {
     .map(([id, runs]) => ({
       id,
       login: runs[0]?.entry.login ?? '',
+      points: runs.reduce((sum, { points }) => sum + points, 0),
       records: runs.filter(({ place }) => place === 1).length,
       maps: new Set(runs.map(({ map }) => map)).size,
       runs: runs.length,
+      placed: runs,
     }))
-    .toSorted((a, b) => b.records - a.records || b.maps - a.maps || compare(a.login.toLowerCase(), b.login.toLowerCase()) || a.id - b.id);
+    .toSorted((a, b) => b.points - a.points || b.records - a.records || b.maps - a.maps || compare(a.login.toLowerCase(), b.login.toLowerCase()) || a.id - b.id)
+    .slice(0, RECORDS_LIMITS.players)
+    .map(({ placed, ...player }) => ({ ...player, from: bestSources(placed) }));
 }
 
 /** Returns the path of the file when it changed. A map with a file that can not be read is left out. */
@@ -136,7 +158,7 @@ export async function writeRecords(root: string): Promise<readonly string[]> {
   }
   const all = newestFirst(runs);
   const newest = all.slice(0, RECORDS_LIMITS.newest).map(({ map, list, place, entry }) => ({ map, list, place, ...entry }));
-  const text = `${JSON.stringify({ version: RECORDS_VERSION, maps, players: rankPlayers(all).slice(0, RECORDS_LIMITS.players), newest }, null, 2)}\n`;
+  const text = `${JSON.stringify({ version: RECORDS_VERSION, maps, players: rankPlayers(all), newest }, null, 2)}\n`;
   const file = join(root, RECORDS_FILE);
   if ((await readFile(file, 'utf8').catch(() => null)) === text) return [];
   await writeFile(file, text);

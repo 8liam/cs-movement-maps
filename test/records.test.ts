@@ -62,10 +62,17 @@ interface List {
   readonly count: number;
   readonly best: readonly Entry[];
 }
+interface Source {
+  readonly map: string;
+  readonly list: string;
+  readonly place: number;
+  readonly points: number;
+  readonly ticks: number;
+}
 interface Records {
   readonly version: number;
   readonly maps: readonly { readonly map: string; readonly mapVersion: number; readonly hash: string; readonly tickRate: number; readonly lists: { readonly pro: List; readonly tp: List | null } }[];
-  readonly players: readonly { readonly id: number; readonly login: string; readonly records: number; readonly maps: number; readonly runs: number }[];
+  readonly players: readonly { readonly id: number; readonly login: string; readonly points: number; readonly records: number; readonly maps: number; readonly runs: number; readonly from: readonly Source[] }[];
   readonly newest: readonly (Entry & { readonly map: string; readonly list: string; readonly place: number })[];
 }
 
@@ -115,7 +122,7 @@ test('runs with and without teleports have places of their own', async () => {
   assert.deepEqual(newest.map(({ id, list, place }) => [id, list, place]), [[1, 'tp', 1], [3, 'pro', 2], [2, 'pro', 1], [1, 'pro', 3]]);
 });
 
-test('players are ranked by records, then maps, then name, with the name they have now', async () => {
+test('players are ranked by points, with the name they have now', async () => {
   await run(KZ, 1, 800);
   await run(KZ, 1, 500, { teleports: 1 });
   await run(KZ, 2, 900);
@@ -125,13 +132,37 @@ test('players are ranked by records, then maps, then name, with the name they ha
   await run(KZ, 5, 960, { user: { id: 5, login: 'old-name' } });
   await run(KZ, 5, 970, { teleports: 3, user: { id: 5, login: 'ab' }, day: NEXT_DAY });
   const { players } = await records();
-  assert.deepEqual(players.map(({ login, records: first, maps, runs }) => [login, first, maps, runs]), [
-    ['person-1', 2, 1, 2],
-    ['person-3', 1, 1, 1],
-    ['person-2', 0, 2, 2],
-    ['Aa', 0, 1, 1],
-    ['ab', 0, 1, 2],
+  assert.deepEqual(players.map(({ login, points, records: first, maps, runs }) => [login, points, first, maps, runs]), [
+    // 10 + 90 for the first of four, and half of 10 + 30 for the first of two with teleports.
+    ['person-1', 120, 2, 1, 2],
+    // 10 + 60 for the second of four, and 10 for the last one.
+    ['person-2', 80, 0, 2, 2],
+    ['person-3', 40, 1, 1, 1],
+    ['Aa', 40, 0, 1, 1],
+    ['ab', 15, 0, 1, 2],
   ]);
+});
+
+test('with the same points and the same number of maps the name decides', async () => {
+  await run(KZ, 2, 900);
+  await run(KZ, 9, 800);
+  await run(BHOP, 1, 900);
+  await run(BHOP, 8, 800);
+  assert.deepEqual((await records()).players.map(({ id, points }) => [id, points]), [[8, 40], [9, 40], [1, 10], [2, 10]]);
+});
+
+test('says where the points come from, the best ones first', async () => {
+  await run(KZ, 1, 800);
+  await run(KZ, 2, 900);
+  await run(KZ, 1, 500, { teleports: 1 });
+  await run(BHOP, 1, 700);
+  const [first] = (await records()).players;
+  assert.deepEqual(first?.from, [
+    { map: KZ, list: 'pro', place: 1, points: 40, ticks: 800 },
+    { map: BHOP, list: 'pro', place: 1, points: 10, ticks: 700 },
+    { map: KZ, list: 'tp', place: 1, points: 5, ticks: 500 },
+  ]);
+  assert.equal(first?.points, 55);
 });
 
 test('people behind the first 100 of a board still count, and the lists end', async () => {
@@ -141,7 +172,10 @@ test('people behind the first 100 of a board still count, and the lists end', as
   assert.equal(maps[1]?.lists.pro.count, 105);
   assert.equal(maps[1]?.lists.pro.best.length, 10);
   assert.equal(players.length, 100);
-  assert.deepEqual(players[0], { id: 105, login: 'person-105', records: 1, maps: 2, runs: 2 });
+  const last = players.find(({ id }) => id === 105);
+  // Place 105 of 105 in one map, alone in the other one.
+  assert.deepEqual([last?.points, last?.records, last?.maps, last?.runs], [20, 1, 2, 2]);
+  assert.deepEqual(players.slice(0, 3).map(({ points }) => points), [100, 80, 65]);
   assert.equal(newest.length, 20);
   assert.equal(newest[1]?.place, 105);
 });
