@@ -8,14 +8,14 @@ Maps and the best runs for [cs-movement-course](https://github.com/8liam/cs-move
 
 You need a GitHub account.
 
-1. Finish a map in the game and open the menu with Esc.
-2. Press "Submit best". The game copies your run and opens the form here, with the map filled in.
-3. Paste the run into the field "Run" and send the form. Change nothing in it.
+1. Finish a map in the game. When the run is good enough for the board, a card says so.
+2. Press Enter, or press "Submit best" in the menu. The form opens here, with the map and your run in it.
+3. Send the form and change nothing in it. A long run does not fit into the address of the form. The game copies that one, and you paste it into the field "Run".
 
 The answer comes in a few minutes, and the game shows the board about five minutes after that. If the run is turned away, the answer says why. Edit the issue or open a new one to try again.
 
-- 64 and 128 ticks have lists of their own. In KZ so do runs with and without teleports.
-- You have one place in each list, for your fastest run.
+- A map has one list, at the tick rate that the map has. KZ maps have two: Pro without teleports, and TP with them.
+- You have one place in each list, for your fastest run. A faster one takes the place of the old one.
 - A run needs the movement settings of the map. Any sensitivity that the game offers is fine, and so are fast flicks.
 - A run has at most 65,000 characters. That is several minutes, and the game tells you when yours is longer.
 - 20 of your runs can be stored in a day.

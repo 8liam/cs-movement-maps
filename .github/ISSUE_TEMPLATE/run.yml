@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use the "Submit" button in the game. It fills in the map and copies your run.
+        Come here from the game, with Enter after a run or "Submit best" in the menu. It fills in the map and the run. A long run is copied for you to paste.
 
         This issue, your GitHub name and your run are public and stay here. A workflow plays the run again and answers in a few minutes.
   - type: input
@@ -21,7 +21,7 @@ body:
     id: run
     attributes:
       label: Run
-      description: Paste it here (Ctrl+V or Cmd+V) and change nothing in it
+      description: Change nothing in it. When it is empty, paste it here (Ctrl+V or Cmd+V)
       render: text
     validations:
       required: true
