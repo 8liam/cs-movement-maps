@@ -94,7 +94,7 @@ That deletes the file, makes the lists of the board again, and keeps the print o
 ### When something is stuck
 
 - An issue that got the answer "The check did not come to an end" is still open. Look at its workflow and start it again from there. That is safe: a run that was stored already stays as it is.
-- An issue without any answer: the second job did not start or could not reach GitHub, or more than 100 runs were waiting and GitHub dropped it. Do the same.
+- An issue without any answer: the second job did not start or could not reach GitHub, or more than 100 runs were waiting to be stored and GitHub dropped it. Do the same.
 - A map without a board: the workflow "Boards" looks for those once a day. Start it by hand when that is too slow.
 - The workflow "Boards" failed: it did everything it could, and the end of its log says what is left. That can be a file in the wrong place, a map that can not be read, or a board that two people have a claim to.
 - Many issues from one person: block the account, or limit who may open issues in Settings, Moderation options.

@@ -14,7 +14,7 @@ on:
 
 permissions: {}
 
-# The same queue as the runs.
+# The same queue as the storing of runs.
 concurrency:
   group: boards
   queue: max
