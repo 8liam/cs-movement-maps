@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "pictures": [
+    {
+      "map": "8liam/crate-steps",
+      "of": "0b3ec3885999691961a2e14f525294472a3e20052672d86b9d8da305746ee639",
+      "file": "pictures/8liam/crate-steps-86ec735b.jpg"
+    },
+    {
+      "map": "8liam/first-hops",
+      "of": "2e9f164b7fddcead7b9fc8fe0edfe156811766208bb875f88a365a99f9abdd51",
+      "file": "pictures/8liam/first-hops-e9db60f2.jpg"
+    },
+    {
+      "map": "8liam/long-bend",
+      "of": "a759e16a02270d77b598804b4b9d70d74b915247d8821d483fcb5a3470fae7f6",
+      "file": "pictures/8liam/long-bend-83a028bc.jpg"
+    }
+  ]
+}

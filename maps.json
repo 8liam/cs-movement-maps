@@ -4,17 +4,20 @@
     {
       "map": "8liam/crate-steps",
       "title": "Crate steps",
-      "mode": "kz"
+      "mode": "kz",
+      "picture": "pictures/8liam/crate-steps-86ec735b.jpg"
     },
     {
       "map": "8liam/first-hops",
       "title": "First hops",
-      "mode": "bhop"
+      "mode": "bhop",
+      "picture": "pictures/8liam/first-hops-e9db60f2.jpg"
     },
     {
       "map": "8liam/long-bend",
       "title": "Long bend",
-      "mode": "surf"
+      "mode": "surf",
+      "picture": "pictures/8liam/long-bend-83a028bc.jpg"
     }
   ]
 }
