@@ -21,6 +21,21 @@ The answer comes in a few minutes, and the game shows the board about five minut
 - 20 of your runs can be stored in a day.
 - Your GitHub name, the issue and the run are public, and stay in the history of this repository.
 
+## Points
+
+The [leaderboard](https://cs-movement.unsurf.sh/leaderboard) ranks players by points. You get them in every list that you are in: each map, and Pro and TP apart.
+
+- A run gives 10 points, and a good place gives a bonus:
+
+  | Place | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 to 20 | 21 to 50 |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Bonus | 90 | 70 | 55 | 45 | 40 | 35 | 30 | 25 | 20 | 15 | 10 | 5 |
+
+- The bonus is at most 30 for each player behind you in that list. If you are the only one there, you get the 10 points and no bonus. With one player behind you it is 40 in all, and from three on the first place gives all 100.
+- A TP list gives half of that, rounded down.
+
+Only open boards count. When a map gets a new version it starts with an empty board, and the points from the old one are gone. So your points can fall without a new run by anybody. They also fall when somebody passes you.
+
 ## Send a map
 
 1. Make a map with [cs-movement-course](https://github.com/8liam/cs-movement-course). It needs a start and a finish, and you should have finished it yourself.
@@ -61,7 +76,7 @@ The check looks at what `main` would be after the merge. The mark can be older t
 
 ### The records
 
-`records.json` is what [cs-movement.unsurf.sh/leaderboard](https://cs-movement.unsurf.sh/leaderboard) shows. For each map with an open board it has the best 10 runs of each list, at the tick rate of that map. After that come the 100 players with the most first places, and the 20 newest runs. It is made from the files in `runs/`, each time a run is stored and each time "Boards" runs. Do not change it by hand.
+`records.json` is what [cs-movement.unsurf.sh/leaderboard](https://cs-movement.unsurf.sh/leaderboard) shows. For each map with an open board it has the best 10 runs of each list, at the tick rate of that map. After that come the 100 players with the most [points](#points), each with the 10 places that gave the most, and the 20 newest runs. All runs count for the points, not only those in the file. The numbers of the rule are in `scripts/lib/config.ts`. It is made from the files in `runs/`, each time a run is stored and each time "Boards" runs. Do not change it by hand.
 
 A map that has a file that can not be read is left out. If the records can not be written, the run is stored anyway, and "Boards" makes them again.
 
