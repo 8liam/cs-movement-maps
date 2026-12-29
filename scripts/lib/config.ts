@@ -15,3 +15,6 @@ export const COMMITTER = {
 
 /** Bytes that git may print. */
 export const GIT_OUTPUT = 32 * 1024 * 1024;
+/** The list of the maps that sites read, and the number of its format. */
+export const LIST_FILE = 'maps.json';
+export const LIST_VERSION = 1;

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "maps": [
+    {
+      "map": "8liam/crate-steps",
+      "title": "Crate steps",
+      "mode": "kz"
+    },
+    {
+      "map": "8liam/first-hops",
+      "title": "First hops",
+      "mode": "bhop"
+    },
+    {
+      "map": "8liam/long-bend",
+      "title": "Long bend",
+      "mode": "surf"
+    }
+  ]
+}

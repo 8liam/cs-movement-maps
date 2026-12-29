@@ -27,7 +27,7 @@ The answer comes in a few minutes, and the game shows the board about five minut
 2. Put its file into a folder with your name on GitHub, in lower case: `maps/your-name/night-surf.json`. The name of the file has lower case letters, digits and hyphens. Somebody else may have a `night-surf` too, because the whole name of yours is `your-name/night-surf`.
 3. Open a pull request with only that file in it. A check reads the map and says in its summary what is wrong. It takes only maps in your own folder. A person looks at it and merges it.
 
-A few minutes after that the map has a board, and is version 1.
+A few minutes after that the map has a board, and is version 1. Everybody can play it at [cs-movement.unsurf.sh/maps](https://cs-movement.unsurf.sh/maps).
 
 ### Update a map
 
@@ -55,6 +55,10 @@ The check says whether the file is in the folder of whoever opened the pull requ
 
 The mark can be older than `main`. Merge one map, wait for "Boards", and start the check of the next one again.
 
+### The list of the maps
+
+"Boards" writes `maps.json`, with the name, title and mode of each map that has an open board. [cs-movement.unsurf.sh/maps](https://cs-movement.unsurf.sh/maps) reads it, so a merged map is there without a new version of that site. Do not change the file by hand.
+
 ### Give a folder another name
 
 Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder.
@@ -67,7 +71,7 @@ A newer version can have other physics or rules, and then no old run would go th
 
 1. Change the version there, in a pull request of your own, and merge it. The check for maps says no to it, because it is no map.
 2. The workflow "Boards" runs by itself. Each map whose hash is another now becomes the next version, with an empty board. An old board with runs stays in `boards/` with `"isOpen": false`, and its runs stay in `runs/`. An old board without any is deleted.
-3. Update the sites that people play on. Until then they show the old boards, and a run from them is turned away.
+3. Update the sites that people play on, cs-movement.unsurf.sh too. Until then they show the old boards, and a run from them is turned away.
 
 To go back, put the old version in again. The old boards open again, with their runs, and those that were deleted are made anew.
 

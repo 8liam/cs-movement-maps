@@ -318,6 +318,9 @@ test('a map that changed is the next version, and only an old board with runs st
   await move(-65, -66);
   const boards = filesOnMain().filter((name) => name.startsWith('boards/')).map((name) => git(remote, 'show', `main:${name}`)).filter((text) => text.includes(`"map": "${MAP}"`) && text.includes(`"physics": "${PHYSICS_VERSION}"`) && text.includes(`"rules": ${RULES_VERSION},`));
   assert.deepEqual(boards.map((text) => [/"mapVersion": (\d+)/.exec(text)?.[1], text.includes('"isOpen": true'), text.includes('person-501')]).toSorted(), [['1', false, true], ['3', true, false]]);
+  // The site plays what is on this list, so each map stands there once and with its newest file.
+  const { maps } = JSON.parse(git(remote, 'show', 'main:maps.json')) as { readonly maps: readonly { readonly map: string }[] };
+  assert.deepEqual(maps.map(({ map }) => map), ['8liam/crate-steps', MAP, '8liam/long-bend']);
   const { output: refused } = await judge(18, 507, formText(MAP, await play(0)));
   assert.equal(refused, 'Turned away: other-map.\n');
 });
