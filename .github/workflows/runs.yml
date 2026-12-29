@@ -9,10 +9,10 @@ on:
 
 permissions: {}
 
-# One after the other, together with the boards workflow. Without the queue GitHub keeps one run waiting and
-# cancels the others. With it a hundred can wait.
+# Runs are played at the same time, but an issue and its edits one after the other. Or the answer to the first
+# try could come after the answer to the second.
 concurrency:
-  group: boards
+  group: run-${{ github.event.issue.number }}
   queue: max
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Not the commit of the event: other runs may have been stored while this one waited.
+          # Not the commit of the event, which can be old. What changes after this, the second job sees.
           ref: main
           path: board
           persist-credentials: false
@@ -46,6 +46,11 @@ jobs:
     needs: judge
     # Also when the first job broke or took too long, so that the issue gets an answer.
     if: always() && needs.judge.result != 'skipped'
+    # One after the other, together with the boards workflow. Without the queue GitHub keeps one job waiting and
+    # cancels the others. With it a hundred can wait.
+    concurrency:
+      group: boards
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
