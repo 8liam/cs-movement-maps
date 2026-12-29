@@ -1,13 +1,14 @@
 /**
  * Writes down whose the new folders of maps are, makes the boards that are missing, closes the old ones, lists
- * the maps and pushes. Fails after that when a person has to look at something. With `--here` it only makes the boards and
- * the list, and asks nobody.
+ * the maps and their records, and pushes. Fails after that when a person has to look at something. With `--here` it
+ * only makes the boards and the lists, and asks nobody.
  */
 import { syncBoards, syncOwners } from 'cs-movement-course/board';
 import { findAccount } from './lib/accounts.ts';
 import { publish } from './lib/git.ts';
 import type { Change } from './lib/git.ts';
 import { writeMapList } from './lib/map-list.ts';
+import { writeRecords } from './lib/records.ts';
 import { ROOT, need } from './lib/surroundings.ts';
 
 interface Done extends Change {
@@ -22,7 +23,7 @@ const change = async (): Promise<Done> => {
   const owners = isHere ? { paths: [], notes: [] } : await syncOwners(ROOT, findAccount);
   const boards = await syncBoards(ROOT);
   return {
-    paths: [...owners.paths, ...boards.paths, ...(await writeMapList(ROOT))],
+    paths: [...owners.paths, ...boards.paths, ...(await writeMapList(ROOT)), ...(await writeRecords(ROOT))],
     notes: [...owners.notes, ...boards.notes],
     problems: boards.problems,
     message: 'board: make the boards for the maps',

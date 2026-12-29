@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "maps": [
+    {
+      "map": "8liam/crate-steps",
+      "title": "Crate steps",
+      "mode": "kz",
+      "mapVersion": 1,
+      "hash": "3f462b892d4586ae7f2b6290a651b72c26ce95b23b7230f4abf6ee579ca36bc5",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": {
+          "count": 0,
+          "best": []
+        }
+      }
+    },
+    {
+      "map": "8liam/first-hops",
+      "title": "First hops",
+      "mode": "bhop",
+      "mapVersion": 1,
+      "hash": "3069e19587493d518d1957b1dea582b7c903e39844f9154cf7de4ee8ab0f2572",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": null
+      }
+    },
+    {
+      "map": "8liam/long-bend",
+      "title": "Long bend",
+      "mode": "surf",
+      "mapVersion": 1,
+      "hash": "b265831ba6e0667cbb5833a0600a6be79a48358099fe465df62194f6ec87e5d3",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 1,
+          "best": [
+            {
+              "id": 64935867,
+              "login": "8liam",
+              "ticks": 391,
+              "teleports": 0,
+              "issue": 20,
+              "day": "2026-12-29"
+            }
+          ]
+        },
+        "tp": null
+      }
+    }
+  ],
+  "players": [
+    {
+      "id": 64935867,
+      "login": "8liam",
+      "records": 1,
+      "maps": 1,
+      "runs": 1
+    }
+  ],
+  "newest": [
+    {
+      "map": "8liam/long-bend",
+      "list": "pro",
+      "place": 1,
+      "id": 64935867,
+      "login": "8liam",
+      "ticks": 391,
+      "teleports": 0,
+      "issue": 20,
+      "day": "2026-12-29"
+    }
+  ]
+}

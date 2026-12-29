@@ -206,6 +206,46 @@ test('a push that comes second is tried again', async () => {
   assert.ok(filesOnMain().includes('people/504.json'));
 });
 
+interface SomeRecords {
+  readonly maps: readonly { readonly map: string; readonly lists: { readonly pro: { readonly count: number; readonly best: readonly { readonly id: number }[] } } }[];
+}
+
+/** By their numbers: 502 and 503 are as fast and came at the same moment, so either of them can be first. */
+function peopleInRecords(): readonly number[] {
+  const { maps } = JSON.parse(git(remote, 'show', 'main:records.json')) as SomeRecords;
+  return maps.find(({ map }) => map === MAP)?.lists.pro.best.map(({ id }) => id).toSorted((a, b) => a - b) ?? [];
+}
+
+test('a stored run is in the records, in the same commit', async () => {
+  assert.deepEqual(peopleInRecords(), [501, 502, 503, 504]);
+  assert.ok(git(remote, 'show', '--name-only', '--format=', 'main').includes('records.json'));
+});
+
+test('records that can not be written do not lose a run', async () => {
+  const breaker = join(base, 'breaker');
+  git(base, 'clone', '--quiet', remote, 'breaker');
+  await rm(join(breaker, 'records.json'));
+  await mkdir(join(breaker, 'records.json'));
+  await writeFile(join(breaker, 'records.json', 'x'), '');
+  git(breaker, 'add', '--all');
+  git(breaker, 'commit', '--quiet', '--message', 'a folder in the way');
+  git(breaker, 'push', '--quiet', 'origin', 'main');
+  const { job } = await judge(19, 508, formText(MAP, await play(13)));
+  const { code, output } = await store(19, 508, job);
+  assert.equal(code, 0, output);
+  assert.match(output, /The records could not be written/);
+  assert.match(lastAnswer(), /^This run is on the board/);
+  assert.ok(filesOnMain().includes('people/508.json'));
+
+  git(breaker, 'pull', '--quiet');
+  git(breaker, 'rm', '--quiet', '-r', 'records.json');
+  git(breaker, 'commit', '--quiet', '--message', 'nothing in the way');
+  git(breaker, 'push', '--quiet', 'origin', 'main');
+  const synced = await runScript(await makeJob('sync'), 'sync-boards.ts', { GITHUB_TOKEN: 'a-token' });
+  assert.equal(synced.code, 0, synced.output);
+  assert.deepEqual(peopleInRecords(), [501, 502, 503, 504, 508]);
+});
+
 test('text from a stranger does nothing and is never repeated', async () => {
   const mark = join(base, 'made-by-a-stranger');
   const run = await play(1);

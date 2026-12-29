@@ -4,6 +4,7 @@ import { BOARD_LIMITS, BoardFolder, answerFor, readResult, storeRun } from 'cs-m
 import type { AcceptedRun, Refusal, RunResult, Storing } from 'cs-movement-course/board';
 import { publish } from './lib/git.ts';
 import { answerIssue } from './lib/issues.ts';
+import { writeRecords } from './lib/records.ts';
 import { ROOT, need, needNumber, readLimited, today } from './lib/surroundings.ts';
 
 const issue = needNumber('ISSUE');
@@ -19,14 +20,26 @@ async function findResult(): Promise<RunResult | null> {
   }
 }
 
+/** The records are only for looking at, so a run is never lost because of them. "Boards" makes them again. */
+async function updateRecords(): Promise<readonly string[]> {
+  try {
+    return await writeRecords(ROOT);
+  } catch (error) {
+    console.log('The records could not be written.', error);
+    return [];
+  }
+}
+
 /** Null when the run is on the board, or why it is not. */
 async function store(accepted: AcceptedRun): Promise<Refusal | null> {
   const folder = new BoardFolder(ROOT);
   const { storing } = await publish(ROOT, need('GITHUB_TOKEN'), async () => {
     const found: Storing = await storeRun(folder, accepted, today());
+    const paths = found.kind === 'stored' ? found.paths : [];
     return {
       storing: found,
-      paths: found.kind === 'stored' ? found.paths : [],
+      // Without paths the run was there already. Otherwise the board is written by now.
+      paths: paths.length === 0 ? [] : [...paths, ...(await updateRecords())],
       message: `board(${accepted.run.map}): add the run of issue ${issue}`,
     };
   });
