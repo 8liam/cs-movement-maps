@@ -61,7 +61,7 @@ The check looks at what `main` would be after the merge. The mark can be older t
 
 ### Give a folder another name
 
-Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder.
+Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. "Boards" writes the new name into them, the closed ones too. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder, and only after "Boards" ran with the renamed folder.
 
 ### Update the game
 
