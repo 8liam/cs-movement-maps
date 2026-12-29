@@ -59,6 +59,12 @@ The check looks at what `main` would be after the merge. The mark can be older t
 
 "Boards" writes `maps.json`, with the name, title and mode of each map that has an open board. [cs-movement.unsurf.sh/maps](https://cs-movement.unsurf.sh/maps) reads it, so a merged map is there without a new version of that site. Do not change the file by hand.
 
+### The records
+
+`records.json` is what [cs-movement.unsurf.sh/leaderboard](https://cs-movement.unsurf.sh/leaderboard) shows. For each map with an open board it has the best 10 runs of each list, at the tick rate of that map. After that come the 100 players with the most first places, and the 20 newest runs. It is made from the files in `runs/`, each time a run is stored and each time "Boards" runs. Do not change it by hand.
+
+A map that has a file that can not be read is left out. If the records can not be written, the run is stored anyway, and "Boards" makes them again.
+
 ### Give a folder another name
 
 Somebody who changes their name on GitHub needs another folder. Rename it in `maps/` by hand, in lower case, and push. The boards and runs stay, because they go by the hash of a map. "Boards" writes the new name into them, the closed ones too. Leave the old file in `owners/`. It has the number of the account in it, and keeps a stranger who takes the old name away from here. Delete it only to give the name to its new holder, and only after "Boards" ran with the renamed folder.
@@ -83,7 +89,7 @@ With the package linked as [below](#work-on-the-scripts), give the path of its f
 node scripts/take-away.ts runs/<hash>/128/42.json
 ```
 
-That deletes the file, makes the lists of the board again, and keeps the print of the run in `removed.json`, so that nobody can send the same one again. Look at the changes, commit all of them and push.
+That deletes the file, makes the lists of the board again, and keeps the print of the run in `removed.json`, so that nobody can send the same one again. Look at the changes, commit all of them and push. Then start the workflow "Boards" by hand, which takes the run out of `records.json` too. Without that it happens once a day.
 
 ### When something is stuck
 
