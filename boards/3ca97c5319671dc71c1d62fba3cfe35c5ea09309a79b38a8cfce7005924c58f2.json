@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "map": "8liam/borrowed-speed",
+  "mapVersion": 1,
+  "hash": "3ca97c5319671dc71c1d62fba3cfe35c5ea09309a79b38a8cfce7005924c58f2",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

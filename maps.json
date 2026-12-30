@@ -2,6 +2,11 @@
   "version": 1,
   "maps": [
     {
+      "map": "8liam/borrowed-speed",
+      "title": "Borrowed speed",
+      "mode": "bhop"
+    },
+    {
       "map": "8liam/crate-steps",
       "title": "Crate steps",
       "mode": "kz",
@@ -14,10 +19,45 @@
       "picture": "pictures/8liam/first-hops-e9db60f2.jpg"
     },
     {
+      "map": "8liam/lap-of-the-lake",
+      "title": "Lap of the lake",
+      "mode": "surf"
+    },
+    {
       "map": "8liam/long-bend",
       "title": "Long bend",
       "mode": "surf",
       "picture": "pictures/8liam/long-bend-83a028bc.jpg"
+    },
+    {
+      "map": "8liam/out-the-window",
+      "title": "Out the window",
+      "mode": "kz"
+    },
+    {
+      "map": "8liam/over-the-wall",
+      "title": "Over the wall",
+      "mode": "surf"
+    },
+    {
+      "map": "8liam/pull-the-plug",
+      "title": "Pull the plug",
+      "mode": "surf"
+    },
+    {
+      "map": "8liam/round-the-well",
+      "title": "Round the well",
+      "mode": "bhop"
+    },
+    {
+      "map": "8liam/the-high-dive",
+      "title": "The high dive",
+      "mode": "kz"
+    },
+    {
+      "map": "8liam/white-or-glass",
+      "title": "White or glass",
+      "mode": "bhop"
     }
   ]
 }

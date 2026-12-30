@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "map": "8liam/pull-the-plug",
+  "mapVersion": 1,
+  "hash": "892ddd25f2f9c3b29a927e2310ad2df3fea54cefdbeb8fc542297b451e7b278a",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

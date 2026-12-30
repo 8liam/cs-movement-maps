@@ -2,6 +2,21 @@
   "version": 1,
   "maps": [
     {
+      "map": "8liam/borrowed-speed",
+      "title": "Borrowed speed",
+      "mode": "bhop",
+      "mapVersion": 1,
+      "hash": "3ca97c5319671dc71c1d62fba3cfe35c5ea09309a79b38a8cfce7005924c58f2",
+      "tickRate": 64,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": null
+      }
+    },
+    {
       "map": "8liam/crate-steps",
       "title": "Crate steps",
       "mode": "kz",
@@ -35,6 +50,21 @@
       }
     },
     {
+      "map": "8liam/lap-of-the-lake",
+      "title": "Lap of the lake",
+      "mode": "surf",
+      "mapVersion": 1,
+      "hash": "1fb0ab3b4be6f222bcef8fbaf159a1afff20c4d3abe984081ed6ac4e0c25916d",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": null
+      }
+    },
+    {
       "map": "8liam/long-bend",
       "title": "Long bend",
       "mode": "surf",
@@ -54,6 +84,102 @@
               "day": "2026-12-29"
             }
           ]
+        },
+        "tp": null
+      }
+    },
+    {
+      "map": "8liam/out-the-window",
+      "title": "Out the window",
+      "mode": "kz",
+      "mapVersion": 1,
+      "hash": "2007001ee1735b4f8e2d2871afe73eee2b692d2f4163d564df0ee9020be37eaa",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": {
+          "count": 0,
+          "best": []
+        }
+      }
+    },
+    {
+      "map": "8liam/over-the-wall",
+      "title": "Over the wall",
+      "mode": "surf",
+      "mapVersion": 1,
+      "hash": "702b2f3203c02193d43836e0f49c98d83476361addf2f73dca038cee7e56d2b8",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": null
+      }
+    },
+    {
+      "map": "8liam/pull-the-plug",
+      "title": "Pull the plug",
+      "mode": "surf",
+      "mapVersion": 1,
+      "hash": "892ddd25f2f9c3b29a927e2310ad2df3fea54cefdbeb8fc542297b451e7b278a",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": null
+      }
+    },
+    {
+      "map": "8liam/round-the-well",
+      "title": "Round the well",
+      "mode": "bhop",
+      "mapVersion": 1,
+      "hash": "fede73511d2cdb0efc425f33207ae8d10f3ef5b198dd130769afe3f65959670b",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": null
+      }
+    },
+    {
+      "map": "8liam/the-high-dive",
+      "title": "The high dive",
+      "mode": "kz",
+      "mapVersion": 1,
+      "hash": "c0032e84c18d98b66aa55a7029b94bc3e47cee8af8ef9ecd472c9c2c178e8f5f",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
+        },
+        "tp": {
+          "count": 0,
+          "best": []
+        }
+      }
+    },
+    {
+      "map": "8liam/white-or-glass",
+      "title": "White or glass",
+      "mode": "bhop",
+      "mapVersion": 1,
+      "hash": "2bd1fe176542f3940fc924cead9e1468431dbd9297597c2c1558bbda1ab8ac1c",
+      "tickRate": 128,
+      "lists": {
+        "pro": {
+          "count": 0,
+          "best": []
         },
         "tp": null
       }

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "map": "8liam/the-high-dive",
+  "mapVersion": 1,
+  "hash": "c0032e84c18d98b66aa55a7029b94bc3e47cee8af8ef9ecd472c9c2c178e8f5f",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

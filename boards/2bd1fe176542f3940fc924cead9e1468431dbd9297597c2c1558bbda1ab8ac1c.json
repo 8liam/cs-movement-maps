@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "map": "8liam/white-or-glass",
+  "mapVersion": 1,
+  "hash": "2bd1fe176542f3940fc924cead9e1468431dbd9297597c2c1558bbda1ab8ac1c",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

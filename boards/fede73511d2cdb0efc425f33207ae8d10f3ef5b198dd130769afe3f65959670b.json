@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "map": "8liam/round-the-well",
+  "mapVersion": 1,
+  "hash": "fede73511d2cdb0efc425f33207ae8d10f3ef5b198dd130769afe3f65959670b",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

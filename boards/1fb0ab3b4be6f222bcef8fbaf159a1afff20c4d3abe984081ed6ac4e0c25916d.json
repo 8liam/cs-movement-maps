@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "map": "8liam/lap-of-the-lake",
+  "mapVersion": 1,
+  "hash": "1fb0ab3b4be6f222bcef8fbaf159a1afff20c4d3abe984081ed6ac4e0c25916d",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}

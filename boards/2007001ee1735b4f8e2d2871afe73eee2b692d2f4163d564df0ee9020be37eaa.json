@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "map": "8liam/out-the-window",
+  "mapVersion": 1,
+  "hash": "2007001ee1735b4f8e2d2871afe73eee2b692d2f4163d564df0ee9020be37eaa",
+  "physics": "0.9.0",
+  "rules": 2,
+  "isOpen": true,
+  "note": "Every run here was played again from its keys, and they lead to the finish in this time. That does not prove that a person pressed them.",
+  "lists": {
+    "64": {
+      "count": 0,
+      "runs": []
+    },
+    "128": {
+      "count": 0,
+      "runs": []
+    },
+    "64-teleports": {
+      "count": 0,
+      "runs": []
+    },
+    "128-teleports": {
+      "count": 0,
+      "runs": []
+    }
+  }
+}
