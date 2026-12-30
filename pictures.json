@@ -2,6 +2,11 @@
   "version": 1,
   "pictures": [
     {
+      "map": "8liam/borrowed-speed",
+      "of": "09d8db09230f780b8e5132dc0514c58db279c2c917677a0375f147d969754fe6",
+      "file": "pictures/8liam/borrowed-speed-db7e3e31.jpg"
+    },
+    {
       "map": "8liam/crate-steps",
       "of": "0b3ec3885999691961a2e14f525294472a3e20052672d86b9d8da305746ee639",
       "file": "pictures/8liam/crate-steps-86ec735b.jpg"
@@ -12,9 +17,44 @@
       "file": "pictures/8liam/first-hops-e9db60f2.jpg"
     },
     {
+      "map": "8liam/lap-of-the-lake",
+      "of": "ab0d082279bc67fa5a85cdb48c832892c1cb0b87e48685ea8be639dc9b29b353",
+      "file": "pictures/8liam/lap-of-the-lake-3a158a2b.jpg"
+    },
+    {
       "map": "8liam/long-bend",
       "of": "a759e16a02270d77b598804b4b9d70d74b915247d8821d483fcb5a3470fae7f6",
       "file": "pictures/8liam/long-bend-83a028bc.jpg"
+    },
+    {
+      "map": "8liam/out-the-window",
+      "of": "a66d4c69f53180d776c02f259dab50b97de7e96b8c1aa835c855f8cef7a2bedf",
+      "file": "pictures/8liam/out-the-window-68ab5b0e.jpg"
+    },
+    {
+      "map": "8liam/over-the-wall",
+      "of": "557f56ce3f585120f602ef63a6129f3f06688539284867a7a33ccf811fe82ea9",
+      "file": "pictures/8liam/over-the-wall-e4e7fb20.jpg"
+    },
+    {
+      "map": "8liam/pull-the-plug",
+      "of": "48fe22e11794238c2c33ce97dc10d104b0c2b88358e4b7de9b735c459f147a21",
+      "file": "pictures/8liam/pull-the-plug-01fea448.jpg"
+    },
+    {
+      "map": "8liam/round-the-well",
+      "of": "f1f1ccdf31ec16c83b50a9968b61b7feaab3db70929ff63a22de22ebb88a96f5",
+      "file": "pictures/8liam/round-the-well-83154da4.jpg"
+    },
+    {
+      "map": "8liam/the-high-dive",
+      "of": "d2b57e30a87e0ef5fcaafd1e9451506d5926ecb6418e9aee059697a0673c5d8c",
+      "file": "pictures/8liam/the-high-dive-2bf8138b.jpg"
+    },
+    {
+      "map": "8liam/white-or-glass",
+      "of": "8b86719040e9f37b93cc3c86b8dc199bbc189477ad1be62cbd9b7b37727feb31",
+      "file": "pictures/8liam/white-or-glass-ebfbcac6.jpg"
     }
   ]
 }

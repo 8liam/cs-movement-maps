@@ -4,7 +4,8 @@
     {
       "map": "8liam/borrowed-speed",
       "title": "Borrowed speed",
-      "mode": "bhop"
+      "mode": "bhop",
+      "picture": "pictures/8liam/borrowed-speed-db7e3e31.jpg"
     },
     {
       "map": "8liam/crate-steps",
@@ -21,7 +22,8 @@
     {
       "map": "8liam/lap-of-the-lake",
       "title": "Lap of the lake",
-      "mode": "surf"
+      "mode": "surf",
+      "picture": "pictures/8liam/lap-of-the-lake-3a158a2b.jpg"
     },
     {
       "map": "8liam/long-bend",
@@ -32,32 +34,38 @@
     {
       "map": "8liam/out-the-window",
       "title": "Out the window",
-      "mode": "kz"
+      "mode": "kz",
+      "picture": "pictures/8liam/out-the-window-68ab5b0e.jpg"
     },
     {
       "map": "8liam/over-the-wall",
       "title": "Over the wall",
-      "mode": "surf"
+      "mode": "surf",
+      "picture": "pictures/8liam/over-the-wall-e4e7fb20.jpg"
     },
     {
       "map": "8liam/pull-the-plug",
       "title": "Pull the plug",
-      "mode": "surf"
+      "mode": "surf",
+      "picture": "pictures/8liam/pull-the-plug-01fea448.jpg"
     },
     {
       "map": "8liam/round-the-well",
       "title": "Round the well",
-      "mode": "bhop"
+      "mode": "bhop",
+      "picture": "pictures/8liam/round-the-well-83154da4.jpg"
     },
     {
       "map": "8liam/the-high-dive",
       "title": "The high dive",
-      "mode": "kz"
+      "mode": "kz",
+      "picture": "pictures/8liam/the-high-dive-2bf8138b.jpg"
     },
     {
       "map": "8liam/white-or-glass",
       "title": "White or glass",
-      "mode": "bhop"
+      "mode": "bhop",
+      "picture": "pictures/8liam/white-or-glass-ebfbcac6.jpg"
     }
   ]
 }
